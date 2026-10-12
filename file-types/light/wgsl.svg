@@ -1,0 +1,17 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<clipPath id="s287">
+<path d="M17 5 H40 L53 18 V56 Q53 59 50 59 H17 Q14 59 14 56 V8 Q14 5 17 5 Z"/>
+</clipPath>
+</defs>
+<path d="M17 5 H40 L53 18 V56 Q53 59 50 59 H17 Q14 59 14 56 V8 Q14 5 17 5 Z" fill="#fcf9fe" stroke="#c1afd0" stroke-width="1.1"/>
+<path d="M40 5 V15 Q40 18 43 18 H53 Z" fill="#e0d1ec" stroke="#c1afd0" stroke-width="1.1" stroke-linejoin="round"/>
+<g transform="translate(33.5 30) scale(.5) translate(-32 -32)">
+<rect x="13" y="47.5" width="38" height="4" rx="2" fill="#533169"/>
+<circle cx="32" cy="28.5" r="16" fill="#533169"/>
+<circle cx="29" cy="25.5" r="12.6" fill="#8c54b2"/>
+<circle cx="25.4" cy="21.6" r="3.6" fill="#c79de6"/>
+</g>
+<rect x="14" y="44" width="39" height="15" fill="#8c54b2" clip-path="url(#s287)"/>
+<text x="33.5" y="54.6" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-weight="600" font-size="8.2" letter-spacing=".3" fill="#fdfbff">WGSL</text>
+</svg>

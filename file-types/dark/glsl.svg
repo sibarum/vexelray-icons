@@ -1,0 +1,17 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<clipPath id="s117">
+<path d="M17 5 H40 L53 18 V56 Q53 59 50 59 H17 Q14 59 14 56 V8 Q14 5 17 5 Z"/>
+</clipPath>
+</defs>
+<path d="M17 5 H40 L53 18 V56 Q53 59 50 59 H17 Q14 59 14 56 V8 Q14 5 17 5 Z" fill="#211728" stroke="#614a72" stroke-width="1.1"/>
+<path d="M40 5 V15 Q40 18 43 18 H53 Z" fill="#473455" stroke="#614a72" stroke-width="1.1" stroke-linejoin="round"/>
+<g transform="translate(33.5 30) scale(.5) translate(-32 -32)">
+<rect x="13" y="47.5" width="38" height="4" rx="2" fill="#765092"/>
+<circle cx="32" cy="28.5" r="16" fill="#765092"/>
+<circle cx="29" cy="25.5" r="12.6" fill="#d7a6fc"/>
+<circle cx="25.4" cy="21.6" r="3.6" fill="#f3e5fe"/>
+</g>
+<rect x="14" y="44" width="39" height="15" fill="#d7a6fc" clip-path="url(#s117)"/>
+<text x="33.5" y="54.6" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-weight="600" font-size="8.2" letter-spacing=".3" fill="#130c19">GLSL</text>
+</svg>

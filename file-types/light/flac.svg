@@ -1,0 +1,20 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<clipPath id="s216">
+<path d="M17 5 H40 L53 18 V56 Q53 59 50 59 H17 Q14 59 14 56 V8 Q14 5 17 5 Z"/>
+</clipPath>
+</defs>
+<path d="M17 5 H40 L53 18 V56 Q53 59 50 59 H17 Q14 59 14 56 V8 Q14 5 17 5 Z" fill="#f9fafe" stroke="#afb5d8" stroke-width="1.1"/>
+<path d="M40 5 V15 Q40 18 43 18 H53 Z" fill="#d1d6f2" stroke="#afb5d8" stroke-width="1.1" stroke-linejoin="round"/>
+<g transform="translate(33.5 30) scale(.5) translate(-32 -32)">
+<path d="M14 28.0 V36.0" stroke="#5f64c7" stroke-width="4.2" stroke-linecap="round"/>
+<path d="M20 23.0 V41.0" stroke="#a1aaf6" stroke-width="4.2" stroke-linecap="round"/>
+<path d="M26 16.0 V48.0" stroke="#5f64c7" stroke-width="4.2" stroke-linecap="round"/>
+<path d="M32 21.0 V43.0" stroke="#a1aaf6" stroke-width="4.2" stroke-linecap="round"/>
+<path d="M38 14.0 V50.0" stroke="#5f64c7" stroke-width="4.2" stroke-linecap="round"/>
+<path d="M44 24.0 V40.0" stroke="#a1aaf6" stroke-width="4.2" stroke-linecap="round"/>
+<path d="M50 28.0 V36.0" stroke="#5f64c7" stroke-width="4.2" stroke-linecap="round"/>
+</g>
+<rect x="14" y="44" width="39" height="15" fill="#5f64c7" clip-path="url(#s216)"/>
+<text x="33.5" y="54.6" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-weight="600" font-size="8.2" letter-spacing=".3" fill="#fbfbfe">FLAC</text>
+</svg>

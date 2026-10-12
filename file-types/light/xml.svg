@@ -1,0 +1,16 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<clipPath id="s275">
+<path d="M17 5 H40 L53 18 V56 Q53 59 50 59 H17 Q14 59 14 56 V8 Q14 5 17 5 Z"/>
+</clipPath>
+</defs>
+<path d="M17 5 H40 L53 18 V56 Q53 59 50 59 H17 Q14 59 14 56 V8 Q14 5 17 5 Z" fill="#f3fcfa" stroke="#96c2b7" stroke-width="1.1"/>
+<path d="M40 5 V15 Q40 18 43 18 H53 Z" fill="#bde1d7" stroke="#96c2b7" stroke-width="1.1" stroke-linejoin="round"/>
+<g transform="translate(33.5 30) scale(.5) translate(-32 -32)">
+<path d="M25 13 C18 13 19.5 21 19.5 25.5 C19.5 30 16 32 12.5 32 C16 32 19.5 34 19.5 38.5 C19.5 43 18 51 25 51" fill="none" stroke="#068472" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39 13 C46 13 44.5 21 44.5 25.5 C44.5 30 48 32 51.5 32 C48 32 44.5 34 44.5 38.5 C44.5 43 46 51 39 51" fill="none" stroke="#068472" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.8" fill="#54c8b1"/>
+</g>
+<rect x="14" y="44" width="39" height="15" fill="#068472" clip-path="url(#s275)"/>
+<text x="33.5" y="54.6" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-weight="600" font-size="8.2" letter-spacing=".3" fill="#f5fefc">XML</text>
+</svg>

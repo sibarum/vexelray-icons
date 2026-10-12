@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" fill="none" color="#8a76f2">
+<mask id="k-fractals-fractals" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96">
+    <rect x="0" y="0" width="96" height="96" fill="#fff"></rect>
+    <path d="M67 46.5 L29 46.5 L48 80 Z" fill="#000"></path>
+    <g fill="#000"><path d="M57.5 29.3 L38.5 29.3 L48 46.5 Z"></path><path d="M38.5 63.2 L19.5 63.2 L29 80 Z"></path><path d="M76.5 63.2 L57.5 63.2 L67 80 Z"></path></g>
+  </mask>
+  <path d="M48 12 L86 80 L10 80 Z" fill="currentColor" mask="url(#k-fractals-fractals)"></path>
+</svg>

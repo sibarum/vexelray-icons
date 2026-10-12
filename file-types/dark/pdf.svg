@@ -1,0 +1,15 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<clipPath id="s13">
+<path d="M17 5 H40 L53 18 V56 Q53 59 50 59 H17 Q14 59 14 56 V8 Q14 5 17 5 Z"/>
+</clipPath>
+</defs>
+<path d="M17 5 H40 L53 18 V56 Q53 59 50 59 H17 Q14 59 14 56 V8 Q14 5 17 5 Z" fill="#2a1513" stroke="#784541" stroke-width="1.1"/>
+<path d="M40 5 V15 Q40 18 43 18 H53 Z" fill="#59302d" stroke="#784541" stroke-width="1.1" stroke-linejoin="round"/>
+<g transform="translate(33.5 30) scale(.5) translate(-32 -32)">
+<rect x="12" y="12" width="19" height="19" rx="3.5" fill="#fee4e1"/>
+<path d="M37 15 H50 M37 23 H50 M37 31 H50 M14 40 H50 M14 49 H42" stroke="#ffa098" stroke-width="4.6" stroke-linecap="round"/>
+</g>
+<rect x="14" y="44" width="39" height="15" fill="#ffa098" clip-path="url(#s13)"/>
+<text x="33.5" y="54.6" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-weight="600" font-size="8.2" letter-spacing=".3" fill="#1b0a09">PDF</text>
+</svg>

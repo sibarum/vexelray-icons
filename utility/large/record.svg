@@ -1,0 +1,15 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<mask id="uclrecord_3c" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+<rect width="64" height="64" fill="#000"/>
+<g transform="scale(4)">
+<circle cx="8" cy="8" r="5" fill="#fff"/>
+</g>
+</mask>
+</defs>
+<g mask="url(#uclrecord_3c)">
+<g transform="scale(4)">
+<circle cx="8" cy="8" r="5" fill="#8fe3a8"/>
+</g>
+</g>
+</svg>

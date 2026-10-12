@@ -1,0 +1,17 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<clipPath id="s16">
+<path d="M17 5 H40 L53 18 V56 Q53 59 50 59 H17 Q14 59 14 56 V8 Q14 5 17 5 Z"/>
+</clipPath>
+</defs>
+<path d="M17 5 H40 L53 18 V56 Q53 59 50 59 H17 Q14 59 14 56 V8 Q14 5 17 5 Z" fill="#112011" stroke="#3b603d" stroke-width="1.1"/>
+<path d="M40 5 V15 Q40 18 43 18 H53 Z" fill="#284529" stroke="#3b603d" stroke-width="1.1" stroke-linejoin="round"/>
+<g transform="translate(33.5 30) scale(.5) translate(-32 -32)">
+<rect x="11" y="13" width="42" height="38" rx="5" fill="#86d489"/>
+<rect x="11" y="13" width="42" height="10" rx="5" fill="#d5f6d5"/>
+<rect x="11" y="18" width="42" height="5" fill="#d5f6d5"/>
+<path d="M25 13 V51 M39 13 V51 M11 23 H53 M11 32.5 H53 M11 42 H53" stroke="#0a160a" stroke-width="2.6"/>
+</g>
+<rect x="14" y="44" width="39" height="15" fill="#86d489" clip-path="url(#s16)"/>
+<text x="33.5" y="54.6" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-weight="600" font-size="8.2" letter-spacing=".3" fill="#071307">XLSX</text>
+</svg>

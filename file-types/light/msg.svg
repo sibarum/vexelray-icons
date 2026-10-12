@@ -1,0 +1,15 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<clipPath id="s327">
+<path d="M17 5 H40 L53 18 V56 Q53 59 50 59 H17 Q14 59 14 56 V8 Q14 5 17 5 Z"/>
+</clipPath>
+</defs>
+<path d="M17 5 H40 L53 18 V56 Q53 59 50 59 H17 Q14 59 14 56 V8 Q14 5 17 5 Z" fill="#f6fbfc" stroke="#a2bebf" stroke-width="1.1"/>
+<path d="M40 5 V15 Q40 18 43 18 H53 Z" fill="#c6ddde" stroke="#a2bebf" stroke-width="1.1" stroke-linejoin="round"/>
+<g transform="translate(33.5 30) scale(.5) translate(-32 -32)">
+<rect x="10" y="15" width="44" height="34" rx="5" fill="#118186"/>
+<path d="M13 19 L32 34 L51 19" fill="none" stroke="#e5f1f2" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="14" y="44" width="39" height="15" fill="#118186" clip-path="url(#s327)"/>
+<text x="33.5" y="54.6" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-weight="600" font-size="8.2" letter-spacing=".3" fill="#f7fdfd">MSG</text>
+</svg>

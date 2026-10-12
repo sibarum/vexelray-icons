@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="a-vexelray" viewBox="0 0 96 96">
+<mask id="k-vexelray" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96">
+    <rect x="0" y="0" width="96" height="96" fill="#fff"></rect>
+    <circle cx="48" cy="48" r="14" fill="#000"></circle>
+    <path d="M20 20 L36.8 36.8" stroke="#000" stroke-width="5.5" stroke-linecap="butt"></path>
+    <path d="M20 30.5 L20 20 L30.5 20" fill="none" stroke="#000" stroke-width="4.5" stroke-linejoin="miter"></path>
+  </mask>
+  <path d="M48 8 L82 28 V68 L48 88 L14 68 V28 Z" fill="currentColor" mask="url(#k-vexelray)"></path>
+</symbol>
+<symbol id="a-curves" viewBox="0 0 96 96">
+<path d="M48 82 C38 62 25 50 22 36 C21 28 28 20 33 28 C38 36 40 54 50 70 Z" fill="currentColor"></path>
+  <path d="M48 82 C58 60 73 46 77 28 C79 19 70 8 64 18 C58 28 56 52 46 70 Z" fill="currentColor"></path>
+</symbol>
+<symbol id="a-fractals" viewBox="0 0 96 96">
+<mask id="k-fractals" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96">
+    <rect x="0" y="0" width="96" height="96" fill="#fff"></rect>
+    <path d="M67 46.5 L29 46.5 L48 80 Z" fill="#000"></path>
+    <g fill="#000"><path d="M57.5 29.3 L38.5 29.3 L48 46.5 Z"></path><path d="M38.5 63.2 L19.5 63.2 L29 80 Z"></path><path d="M76.5 63.2 L57.5 63.2 L67 80 Z"></path></g>
+  </mask>
+  <path d="M48 12 L86 80 L10 80 Z" fill="currentColor" mask="url(#k-fractals)"></path>
+</symbol>
+<symbol id="a-motion" viewBox="0 0 96 96">
+<path d="M42 14 L88 48 L42 82 Z" fill="currentColor"></path>
+  <g stroke="currentColor" stroke-width="9" stroke-linecap="butt"><path d="M22 48 L34 48"></path></g>
+  <g stroke="currentColor" stroke-width="9" stroke-linecap="butt" opacity=".5"><path d="M8 30 L30 30"></path><path d="M8 66 L30 66"></path></g>
+</symbol>
+<symbol id="a-digitizing" viewBox="0 0 96 96">
+<mask id="k-digitizing" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96">
+    <rect x="0" y="0" width="96" height="96" fill="#fff"></rect>
+    <g fill="#000"><circle cx="18" cy="74" r="4.6"></circle><circle cx="21.5" cy="53" r="4.6"></circle><circle cx="34" cy="35" r="4.6"></circle><circle cx="54" cy="24.5" r="4.6"></circle><circle cx="76" cy="22" r="4.6"></circle></g>
+  </mask>
+  <path d="M18 74 C18 40 44 22 78 22" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="butt" mask="url(#k-digitizing)"></path>
+  <rect x="12" y="78" width="72" height="9" rx="4.5" fill="currentColor" opacity=".45"></rect>
+</symbol>
+<symbol id="a-prompt" viewBox="0 0 96 96">
+<rect x="29" y="9" width="38" height="8" rx="3" fill="currentColor"></rect>
+  <path d="M32 19 L46.5 19 L46.5 33 C42 35 42 43 46.5 45 L47.4 78 C41 67 32 56 32 45 Z" fill="currentColor"></path>
+  <path d="M64 19 L49.5 19 L49.5 33 C54 35 54 43 49.5 45 L48.6 78 C55 67 64 56 64 45 Z" fill="currentColor"></path>
+  <path d="M26 88 L70 88" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" opacity=".5"></path>
+</symbol>
+<symbol id="a-lattice" viewBox="0 0 96 96">
+<mask id="k-lattice" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96">
+    <rect x="0" y="0" width="96" height="96" fill="#fff"></rect>
+    <circle cx="48" cy="48" r="4.5" fill="#000"></circle>
+  </mask>
+  <g mask="url(#k-lattice)">
+  <g stroke="currentColor" stroke-width="6"><path d="M22 26 L74 26"></path><path d="M22 70 L74 70"></path><path d="M22 26 L22 70"></path><path d="M74 26 L74 70"></path><path d="M22 26 L48 48"></path><path d="M74 26 L48 48"></path><path d="M22 70 L48 48"></path><path d="M74 70 L48 48"></path></g>
+  <g fill="currentColor"><circle cx="22" cy="26" r="9"></circle><circle cx="74" cy="26" r="9"></circle><circle cx="22" cy="70" r="9"></circle><circle cx="74" cy="70" r="9"></circle><circle cx="48" cy="48" r="12"></circle></g>
+  </g>
+</symbol>
+<symbol id="a-sculpt" viewBox="0 0 96 96">
+<mask id="k-sculpt-h" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96">
+    <rect x="0" y="0" width="96" height="96" fill="#fff"></rect>
+    <path d="M30.8 8.7 L39.3 17.2" stroke="#000" stroke-width="3" stroke-linecap="butt" opacity=".5"></path>
+  </mask>
+  <mask id="k-sculpt-c" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96">
+    <rect x="0" y="0" width="96" height="96" fill="#fff"></rect>
+    <path d="M48.4 59.2 L39.4 49.8" stroke="#000" stroke-width="3.6" stroke-linecap="butt" opacity=".85"></path>
+    <path d="M37.2 69.1 L29 60.3" stroke="#000" stroke-width="2.8" stroke-linecap="butt" opacity=".8"></path>
+  </mask>
+  <g mask="url(#k-sculpt-h)">
+    <path d="M28 20 L76 68" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"></path>
+    <rect x="11" y="11" width="34" height="18" rx="3" fill="currentColor" transform="rotate(-45 28 20)"></rect>
+  </g>
+  <path d="M76.1 32.4 L37.2 69.1 L18 79 L29 60.3 L67.9 23.6 Z" fill="currentColor" mask="url(#k-sculpt-c)"></path>
+</symbol>
+<symbol id="a-mainframe" viewBox="0 0 96 96">
+<mask id="k-mainframe" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96">
+    <rect x="0" y="0" width="96" height="96" fill="#fff"></rect>
+    <circle cx="36" cy="33" r="10" fill="#000"></circle>
+    <circle cx="60" cy="33" r="10" fill="#000"></circle>
+    <circle cx="36" cy="33" r="3" fill="#fff"></circle>
+    <circle cx="60" cy="33" r="3" fill="#fff"></circle>
+    <g fill="#000"><rect x="29" y="55" width="38" height="5" rx="2.5"></rect><rect x="29" y="66" width="38" height="5" rx="2.5"></rect></g>
+  </mask>
+  <rect x="19" y="11" width="58" height="74" rx="7" fill="currentColor" mask="url(#k-mainframe)"></rect>
+</symbol>
+<symbol id="a-chem" viewBox="0 0 96 96">
+<g fill="none" stroke="currentColor" stroke-width="7"><ellipse cx="48" cy="48" rx="34" ry="14" transform="rotate(32 48 48)"></ellipse><ellipse cx="48" cy="48" rx="34" ry="14" transform="rotate(-32 48 48)"></ellipse></g>
+  <mask id="k-chem" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96">
+    <rect x="0" y="0" width="96" height="96" fill="#fff"></rect>
+    <circle cx="48" cy="48" r="4.5" fill="#000"></circle>
+  </mask>
+  <circle cx="48" cy="48" r="13" fill="currentColor" mask="url(#k-chem)"></circle>
+  <circle cx="76" cy="30" r="6" fill="currentColor"></circle>
+</symbol>
+</defs>
+</svg>

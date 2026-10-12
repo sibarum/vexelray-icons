@@ -1,0 +1,17 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<clipPath id="s244">
+<path d="M17 5 H40 L53 18 V56 Q53 59 50 59 H17 Q14 59 14 56 V8 Q14 5 17 5 Z"/>
+</clipPath>
+</defs>
+<path d="M17 5 H40 L53 18 V56 Q53 59 50 59 H17 Q14 59 14 56 V8 Q14 5 17 5 Z" fill="#f9fafc" stroke="#b0b8c1" stroke-width="1.1"/>
+<path d="M40 5 V15 Q40 18 43 18 H53 Z" fill="#d2d8df" stroke="#b0b8c1" stroke-width="1.1" stroke-linejoin="round"/>
+<g transform="translate(33.5 30) scale(.5) translate(-32 -32)">
+<circle cx="32" cy="32" r="20" fill="#5e748b"/>
+<path d="M18 26 A15 15 0 0 1 26 18" fill="none" stroke="#a2b3c6" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="32" cy="32" r="7.5" fill="#ebeff3"/>
+<circle cx="32" cy="32" r="3" fill="#5e748b"/>
+</g>
+<rect x="14" y="44" width="39" height="15" fill="#5e748b" clip-path="url(#s244)"/>
+<text x="33.5" y="54.6" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-weight="600" font-size="8.2" letter-spacing=".3" fill="#fafcfe">VHDX</text>
+</svg>

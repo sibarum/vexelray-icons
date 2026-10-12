@@ -1,0 +1,15 @@
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<mask id="mUt7c" maskUnits="userSpaceOnUse" x="0" y="0" width="16" height="16">
+<rect width="16" height="16" fill="#000"/>
+<path d="M2.5 6 V2.5 H6 M10 2.5 H13.5 V6 M13.5 10 V13.5 H10 M6 13.5 H2.5 V10" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round"/>
+<circle cx="8" cy="8" r="3" fill="#fff"/>
+<circle cx="8" cy="8" r="1.25" fill="#fff"/>
+</mask>
+</defs>
+<g mask="url(#mUt7c)">
+<path d="M2.5 6 V2.5 H6 M10 2.5 H13.5 V6 M13.5 10 V13.5 H10 M6 13.5 H2.5 V10" fill="none" stroke="#e8a0ec" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round"/>
+<circle cx="8" cy="8" r="3" fill="#e8a0ec"/>
+<circle cx="8" cy="8" r="1.25" fill="#fde9fd"/>
+</g>
+</svg>

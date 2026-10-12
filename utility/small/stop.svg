@@ -1,0 +1,15 @@
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<mask id="ucsstop_2c" maskUnits="userSpaceOnUse" x="0" y="0" width="16" height="16">
+<rect width="16" height="16" fill="#000"/>
+<g>
+<rect x="3.5" y="3.5" width="9" height="9" rx="1.5" fill="#fff"/>
+</g>
+</mask>
+</defs>
+<g mask="url(#ucsstop_2c)">
+<g>
+<rect x="3.5" y="3.5" width="9" height="9" rx="1.5" fill="#8fe3a8"/>
+</g>
+</g>
+</svg>

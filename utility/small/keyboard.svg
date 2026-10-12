@@ -1,0 +1,27 @@
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<mask id="mUt24c" maskUnits="userSpaceOnUse" x="0" y="0" width="16" height="16">
+<rect width="16" height="16" fill="#000"/>
+<rect x="1" y="3.5" width="14" height="9.5" rx="1.5" fill="#fff"/>
+<rect x="2.75" y="5.25" width="1.5" height="1.5" rx="0" fill="#fff"/>
+<rect x="5.75" y="5.25" width="1.5" height="1.5" rx="0" fill="#fff"/>
+<rect x="8.75" y="5.25" width="1.5" height="1.5" rx="0" fill="#fff"/>
+<rect x="11.75" y="5.25" width="1.5" height="1.5" rx="0" fill="#fff"/>
+<rect x="4.25" y="8" width="1.5" height="1.5" rx="0" fill="#fff"/>
+<rect x="7.25" y="8" width="1.5" height="1.5" rx="0" fill="#fff"/>
+<rect x="10.25" y="8" width="1.5" height="1.5" rx="0" fill="#fff"/>
+<rect x="4.5" y="10.75" width="7" height="1" rx="0" fill="#fff"/>
+</mask>
+</defs>
+<g mask="url(#mUt24c)">
+<rect x="1" y="3.5" width="14" height="9.5" rx="1.5" fill="#70c6ff"/>
+<rect x="2.75" y="5.25" width="1.5" height="1.5" rx="0" fill="#ddf3ff"/>
+<rect x="5.75" y="5.25" width="1.5" height="1.5" rx="0" fill="#ddf3ff"/>
+<rect x="8.75" y="5.25" width="1.5" height="1.5" rx="0" fill="#ddf3ff"/>
+<rect x="11.75" y="5.25" width="1.5" height="1.5" rx="0" fill="#ddf3ff"/>
+<rect x="4.25" y="8" width="1.5" height="1.5" rx="0" fill="#ddf3ff"/>
+<rect x="7.25" y="8" width="1.5" height="1.5" rx="0" fill="#ddf3ff"/>
+<rect x="10.25" y="8" width="1.5" height="1.5" rx="0" fill="#ddf3ff"/>
+<rect x="4.5" y="10.75" width="7" height="1" rx="0" fill="#ddf3ff"/>
+</g>
+</svg>

@@ -65,8 +65,9 @@ wave-sine, wave-chirp, wave-delay, wave-harmonics, wave-lfo and wave-wavelet. Th
 window controls (window-minimize, window-maximize, window-restore, pop-out, dock, sidebar, terminal, busy, more), the
 chevrons (chevron-up, -down, -left, -right), home and refresh, check, success, check-mixed, plus and minus, the edit
 set (cut, copy, paste, search, link, filter), trash, info and question, file, folder, folder-add, save-as and bookmark,
-eye and eye-off, and the transport (play, pause, stop, record, step, step-back, faster, slower, skip-next, reset).
-Each one's group hue is on the canvas: file actions, window and system, notification, capture and media, automation,
+eye and eye-off, and the transport (play, pause, stop, record, step, step-back, faster, slower, skip-next, reset),
+then the theme switches (day, night, theme-dark, theme-light) and the title-bar buttons (tb-minimize, tb-maximize,
+tb-windowed, tb-exit). Each one's group hue is on the canvas: file actions, window and system, notification, capture and media, automation,
 navigate and transform, input devices, layout, accept, decline, values, edit, transport.
 
 **A mask is tinted by its `color`.** Its one fill is `currentColor`, and the root carries `color="#e9ecf2"`, the
@@ -77,10 +78,21 @@ another monospace.
 
 ## Refreshing from the canvas
 
-1. Save the canvas's artboards: the Artifact tool's `read` on the canvas, with `paths` naming
-   `project/Main.dc.html`, `project/UtilityLarge.dc.html`, `project/UtilitySmall.dc.html`,
-   `project/FileTypes.dc.html`, `project/FileTypesLight.dc.html`, `project/JavaIcons.dc.html` and
-   `project/JavaIconsLight.dc.html`.
+1. Save the canvas's artboards: the Artifact tool's `read` on the canvas, with `paths` naming every artboard
+   `Extract.java` reads (the list at the top of its `main`):
+
+   ```
+   project/Main.dc.html
+   project/UtilityLarge.dc.html       project/UtilitySmall.dc.html
+   project/UtilityChromeLarge.dc.html project/UtilityChromeSmall.dc.html
+   project/FileTypes.dc.html          project/FileTypesLight.dc.html
+   project/JavaIcons.dc.html          project/JavaIconsLight.dc.html
+   ```
+
+   The other boards (Anatomy, Library, InPlace, UtilityInPlace, VexExplorer, RootFlow, JavaTree) only show the art
+   in use and hold nothing to extract. If the canvas has gained an artboard, `project/canvas.json` lists every
+   board; a new one wants a line in `Extract.java`, here, and in the table under [Where it comes from](#where-it-comes-from).
+   New icons drawn on an existing artboard need nothing more than this run.
 2. Extract, from this folder:
 
    ```
@@ -88,23 +100,29 @@ another monospace.
    ```
 
    It prints every file it writes, and on stderr anything it could not name or place. An artboard laid out anew
-   wants its reader in `Extract.java` changed to match.
-3. Remake the sheets that changed (needs imagelib in the local Maven repository):
+   wants its reader in `Extract.java` changed to match. `git status` then shows what is new or changed.
+3. Remake the sheets that changed (needs imagelib in the local Maven repository). From Git Bash:
 
    ```
-   java --enable-native-access=ALL-UNNAMED -cp ~/.m2/repository/sibarum/imagelib/imagelib-wrapper/0.1.0-SNAPSHOT/imagelib-wrapper-0.1.0-SNAPSHOT.jar tools/Sheet.java utility/small 32 sheets/utility-small.png
+   IL=~/.m2/repository/sibarum/imagelib/imagelib-wrapper/0.1.0-SNAPSHOT/imagelib-wrapper-0.1.0-SNAPSHOT.jar
+   java --enable-native-access=ALL-UNNAMED -cp "$IL" tools/Sheet.java utility/small 32 sheets/utility-small.png
+   java --enable-native-access=ALL-UNNAMED -cp "$IL" tools/Sheet.java utility/large 48 sheets/utility-large.png
    ```
 
-   The other sheets are `utility/large 48`, `apps 48`, `java/dark 48`, `java/light 48`, `file-types/dark 48`
-   and `file-types/light 48`.
-4. Rebake the icon atlas if any mask changed (needs imagelib and vexelray-canvas in the local Maven repository; on
-   Windows the class path separator is `;`):
+   The other sheets are `apps 48`, `java/dark 48`, `java/light 48`, `file-types/dark 48` and `file-types/light 48`,
+   each written to `sheets/` under the folder's name with `/` as `-`.
+4. Rebake the icon atlas if any mask changed or was added (needs imagelib and vexelray-canvas in the local Maven
+   repository; the class path separator is `;` even from Git Bash, since `java` is a Windows program):
 
    ```
-   java --enable-native-access=ALL-UNNAMED -cp <imagelib-wrapper jar>:<vexelray-canvas jar> tools/Bake.java . ../vexelray-gui/vexelray-gui-icons
+   VC=~/.m2/repository/dev/vexelray/vexelray-canvas/0.1.0-SNAPSHOT/vexelray-canvas-0.1.0-SNAPSHOT.jar
+   java --enable-native-access=ALL-UNNAMED -cp "$(cygpath -w "$IL");$(cygpath -w "$VC")" tools/Bake.java . ../vexelray-gui/vexelray-gui-icons
    ```
 
-   It writes the atlas and the generated `Icon` enum into `vexelray-gui-icons`, and `sheets/atlas.png` here.
+   It writes the atlas, the generated `Icon` enum and `AtlasLayout` into `vexelray-gui-icons`, and
+   `sheets/atlas.png` here. A new icon becomes a new `Icon` constant (`tb-exit` is `Icon.TB_EXIT`); the ordinals of
+   those after it shift, which is expected. Check it still builds with `mvn -pl vexelray-gui-icons install` in
+   `vexelray-gui`, and commit there too.
 5. Bring the copies up to date.
 
 ## Copies

@@ -1,0 +1,15 @@
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<clipPath id="cemail64">
+<rect x="1.5" y="3.5" width="13" height="9.5" rx="1.25"/>
+</clipPath>
+</defs>
+<g>
+<g fill="#7fd0d6">
+<rect x="1.5" y="3.5" width="13" height="9.5" rx="1.25"/>
+</g>
+<g clip-path="url(#cemail64)">
+<path d="M3.1 5.1L8 9L12.9 5.1" fill="none" stroke="#15111d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>

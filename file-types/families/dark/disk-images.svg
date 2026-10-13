@@ -1,0 +1,16 @@
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<clipPath id="cdisk52">
+<circle cx="8" cy="8" r="6.5"/>
+</clipPath>
+</defs>
+<g>
+<g fill="#a8bed6">
+<circle cx="8" cy="8" r="6.5"/>
+</g>
+<g clip-path="url(#cdisk52)">
+<circle cx="8" cy="8" r="2.4" fill="#15111d"/>
+<circle cx="8" cy="8" r="0.95" fill="#a8bed6"/>
+</g>
+</g>
+</svg>

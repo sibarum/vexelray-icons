@@ -27,12 +27,12 @@ import java.util.zip.DeflaterOutputStream;
  * java --enable-native-access=ALL-UNNAMED \
  *      -cp ~/.m2/repository/sibarum/imagelib/imagelib-wrapper/0.1.0-SNAPSHOT/imagelib-wrapper-0.1.0-SNAPSHOT.jar:\
  *          ~/.m2/repository/dev/vexelray/vexelray-canvas/0.1.0-SNAPSHOT/vexelray-canvas-0.1.0-SNAPSHOT.jar \
- *      tools/Bake.java . ../vexelray-gui/vexelray-gui-icons
+ *      tools/Bake.java . ../vexelray-gui
  * </pre>
  *
  * (On Windows the class path separator is {@code ;}.) It reads {@code utility/small/<name>-mask.svg} and
- * {@code utility/large/<name>-mask.svg}: an icon is one name, with art at either size or both. Into the module it
- * writes:
+ * {@code utility/large/<name>-mask.svg}: an icon is one name, with art at either size or both. Into
+ * {@code vexelray-gui-icons} it writes:
  *
  * <ul>
  *   <li>{@code src/main/resources/dev/vexelray/gui/icons/icons.rgba}: the atlas, in the font atlas's layout (magic
@@ -42,7 +42,8 @@ import java.util.zip.DeflaterOutputStream;
  *   <li>{@code src/main/java/dev/vexelray/gui/icons/AtlasLayout.java}: the atlas's size and its two grids.</li>
  * </ul>
  *
- * And {@code sheets/atlas.png} here, the same atlas to look at. Every output is overwritten, and is the same bytes
+ * And {@code sheets/atlas.png} here, the same atlas to look at. The file-type families go into an atlas of their
+ * own, in {@code vexelray-gui-file-icons}, with {@code sheets/file-icons-atlas.png}: see {@link FileIcons}. Every output is overwritten, and is the same bytes
  * for the same art, so a bake that changed nothing changes no file.
  *
  * <p><b>Two grids.</b> Large art (a 64-unit grid, detailed) bakes into {@value #LARGE_INNER}-texel cells with
@@ -68,12 +69,17 @@ public final class Bake {
 
     public static void main(String[] args) throws IOException {
         if (args.length != 2) {
-            System.err.println("usage: Bake <vexelray-icons folder> <vexelray-gui-icons module folder>");
+            System.err.println("usage: Bake <vexelray-icons folder> <vexelray-gui folder>");
             System.exit(2);
         }
         Path icons = Path.of(args[0]);
-        Path module = Path.of(args[1]);
+        Path gui = Path.of(args[1]);
+        utility(icons, gui.resolve("vexelray-gui-icons"));
+        FileIcons.bake(icons, gui.resolve("vexelray-gui-file-icons"));
+    }
 
+    /** The utility masks, into the atlas every widget draws from. */
+    private static void utility(Path icons, Path module) throws IOException {
         Map<String, Path[]> found = new TreeMap<>();
         collect(icons.resolve("utility/small"), found, 0);
         collect(icons.resolve("utility/large"), found, 1);
@@ -87,10 +93,7 @@ public final class Bake {
         int smallTop = ceil(largeCount, largeCols) * LARGE_CELL;
         int height = smallTop + ceil(smallCount, smallCols) * SMALL_CELL;
 
-        byte[] atlas = new byte[WIDTH * height * 4];
-        for (int i = 3; i < atlas.length; i += 4) {
-            atlas[i] = (byte) 255;   // opaque, and every texel nobody wrote reads as far outside
-        }
+        byte[] atlas = blank(WIDTH, height);
         int[] smallCell = new int[art.size()];
         int[] largeCell = new int[art.size()];
         int nextLarge = 0;
@@ -101,13 +104,13 @@ public final class Bake {
             smallCell[i] = -1;
             if (a.large != null) {
                 int c = nextLarge++;
-                blit(atlas, field(a.large, LARGE_INNER, LARGE_SPREAD), LARGE_CELL,
+                blit(atlas, WIDTH, field(a.large, LARGE_INNER, LARGE_SPREAD), LARGE_CELL,
                         (c % largeCols) * LARGE_CELL, (c / largeCols) * LARGE_CELL);
                 largeCell[i] = c;
             }
             if (a.small != null) {
                 int c = nextSmall++;
-                blit(atlas, field(a.small, SMALL_INNER, SMALL_SPREAD), SMALL_CELL,
+                blit(atlas, WIDTH, field(a.small, SMALL_INNER, SMALL_SPREAD), SMALL_CELL,
                         (c % smallCols) * SMALL_CELL, smallTop + (c / smallCols) * SMALL_CELL);
                 smallCell[i] = c;
             }
@@ -148,12 +151,219 @@ public final class Bake {
         return DistanceField.of(mask, inner, spread);
     }
 
-    private static void blit(byte[] atlas, DistanceField f, int cell, int x0, int y0) {
+    private static void blit(byte[] atlas, int width, DistanceField f, int cell, int x0, int y0) {
         if (f.side() != cell) {
             throw new IllegalStateException("a field of " + f.side() + " in a cell of " + cell);
         }
         for (int y = 0; y < cell; y++) {
-            System.arraycopy(f.rgba(), y * cell * 4, atlas, ((y0 + y) * WIDTH + x0) * 4, cell * 4);
+            System.arraycopy(f.rgba(), y * cell * 4, atlas, ((y0 + y) * width + x0) * 4, cell * 4);
+        }
+    }
+
+    /** An atlas of {@code w} by {@code h}, opaque, and every texel nobody writes reads as far outside. */
+    private static byte[] blank(int w, int h) {
+        byte[] atlas = new byte[w * h * 4];
+        for (int i = 3; i < atlas.length; i += 4) {
+            atlas[i] = (byte) 255;
+        }
+        return atlas;
+    }
+
+    /**
+     * The file-type families, into an atlas of their own: only the file browser draws them, and whatever else does
+     * wants the whole set. A family is two fields, its sheet (shared with every family of its kind) and its emblem,
+     * both on the 16-unit grid, so one grid of small cells holds them: the sheets first, then the emblems. The colours
+     * stay out of it; each field is one solid colour, chosen where it is drawn.
+     */
+    static final class FileIcons {
+
+        static final int INNER = SMALL_INNER;
+        static final int SPREAD = SMALL_SPREAD;
+        static final int CELL = INNER + 2 * SPREAD;
+        static final int COLUMNS = 8;
+        static final int WIDTH = COLUMNS * CELL;
+        static final String PACKAGE = "dev.vexelray.gui.fileicons";
+
+        /** One family: its name, its sheet's name, and whether it has an emblem. */
+        record Family(String name, String sheet, Path emblem) {
+        }
+
+        static void bake(Path icons, Path module) throws IOException {
+            Path dir = icons.resolve("file-types/families");
+            List<Family> families = new ArrayList<>();
+            List<String> sheets = new ArrayList<>();
+            List<String> rows = Files.readAllLines(dir.resolve("families.tsv"), StandardCharsets.UTF_8);
+            for (String row : rows.subList(1, rows.size())) {
+                if (row.isBlank()) {
+                    continue;
+                }
+                String[] f = row.split("\t", -1);
+                Path emblem = dir.resolve("emblem/" + f[0] + ".svg");
+                families.add(new Family(f[0], f[1], Files.exists(emblem) ? emblem : null));
+                if (!sheets.contains(f[1])) {
+                    sheets.add(f[1]);
+                }
+            }
+            int cells = sheets.size() + (int) families.stream().filter(f -> f.emblem != null).count();
+            int height = ceil(cells, COLUMNS) * CELL;
+            byte[] atlas = blank(WIDTH, height);
+            int next = 0;
+            for (String sheet : sheets) {
+                place(atlas, dir.resolve("sheet/" + sheet + ".svg"), next++);
+            }
+            int[] emblem = new int[families.size()];
+            for (int i = 0; i < families.size(); i++) {
+                emblem[i] = families.get(i).emblem == null ? -1 : next;
+                if (emblem[i] >= 0) {
+                    place(atlas, families.get(i).emblem, next++);
+                }
+            }
+
+            Path resources = module.resolve("src/main/resources/" + PACKAGE.replace('.', '/'));
+            Path sources = module.resolve("src/main/java/" + PACKAGE.replace('.', '/'));
+            Files.createDirectories(resources);
+            Files.createDirectories(sources);
+            write(resources.resolve("file-icons.rgba"), pixels(atlas, WIDTH, height));
+            write(sources.resolve("FileSheet.java"), sheetEnum(sheets).getBytes(StandardCharsets.UTF_8));
+            write(sources.resolve("FileFamily.java"), familyEnum(families, emblem).getBytes(StandardCharsets.UTF_8));
+            write(sources.resolve("AtlasLayout.java"), layout(height).getBytes(StandardCharsets.UTF_8));
+            Path sheet = icons.resolve("sheets/file-icons-atlas.png");
+            ImageIO.write(image(atlas, WIDTH, height), "png", sheet.toFile());
+            System.out.println(families.size() + " families (" + sheets.size() + " sheets, " + (cells - sheets.size())
+                    + " emblems) in a " + WIDTH + " x " + height + " atlas; " + sheet);
+        }
+
+        private static void place(byte[] atlas, Path svg, int cell) throws IOException {
+            blit(atlas, WIDTH, field(svg, INNER, SPREAD), CELL, (cell % COLUMNS) * CELL, (cell / COLUMNS) * CELL);
+        }
+
+        private static String sheetEnum(List<String> sheets) {
+            StringBuilder s = new StringBuilder(HEADER).append("package ").append(PACKAGE).append(";\n\n");
+            s.append("""
+                    /**
+                     * The silhouettes every file icon is cut from, one distance field each: what kind of thing a file is.
+                     * Every {@link FileFamily} of a kind shares its sheet, filled with the family's own colour.
+                     *
+                     * <p>Generated by {@code vexelray-icons/tools/Bake.java} from {@code vexelray-icons/file-types/families/sheet}.
+                     * Do not edit: draw on the canvas, extract, and bake again.
+                     */
+                    public enum FileSheet implements dev.vexelray.gui.core.IconSource {
+
+                    """);
+            for (int i = 0; i < sheets.size(); i++) {
+                s.append("    /** {@code ").append(sheets.get(i)).append("}. */\n");
+                s.append("    ").append(constant(sheets.get(i))).append("(").append(i).append(")")
+                        .append(i == sheets.size() - 1 ? ";\n" : ",\n");
+            }
+            s.append("""
+
+                        private final int cell;
+
+                        FileSheet(int cell) {
+                            this.cell = cell;
+                        }
+
+                        /** The sheet as a field to hand {@code Node.field}, in {@code tint}. One drawing serves every size. */
+                        @Override
+                        public dev.vexelray.gui.core.ImageField field(float px, dev.vexelray.canvas.Color tint) {
+                            return AtlasLayout.cell(cell, tint);
+                        }
+                    }
+                    """);
+            return s.toString();
+        }
+
+        private static String familyEnum(List<Family> families, int[] emblem) {
+            StringBuilder s = new StringBuilder(HEADER).append("package ").append(PACKAGE).append(";\n\n");
+            s.append("""
+                    /**
+                     * Every family of file, by name: its {@link FileSheet} and its emblem, two distance fields drawn one over
+                     * the other, the sheet in the family's colour and the emblem in ink. The emblem lies inside the sheet
+                     * already, so the two fields are drawn in the same box at the same size.
+                     *
+                     * <p>Generated by {@code vexelray-icons/tools/Bake.java} from {@code vexelray-icons/file-types/families}.
+                     * Do not edit: draw on the canvas, extract, and bake again.
+                     */
+                    public enum FileFamily {
+
+                    """);
+            for (int i = 0; i < families.size(); i++) {
+                Family f = families.get(i);
+                s.append("    /** {@code ").append(f.name()).append("}").append(f.emblem() == null ? ": the sheet alone" : "")
+                        .append(". */\n");
+                s.append("    ").append(constant(f.name())).append("(\"").append(f.name()).append("\", FileSheet.")
+                        .append(constant(f.sheet())).append(", ").append(emblem[i]).append(")")
+                        .append(i == families.size() - 1 ? ";\n" : ",\n");
+            }
+            s.append("""
+
+                        private final String file;
+                        private final FileSheet sheet;
+                        private final int emblem;
+
+                        FileFamily(String file, FileSheet sheet, int emblem) {
+                            this.file = file;
+                            this.sheet = sheet;
+                            this.emblem = emblem;
+                        }
+
+                        /** The family's name in the set: {@code vexelray-icons/file-types/families/emblem/<name>.svg}. */
+                        public String file() {
+                            return file;
+                        }
+
+                        /** The silhouette, drawn first, in the family's colour. */
+                        public FileSheet sheet() {
+                            return sheet;
+                        }
+
+                        /** The emblem, drawn over the sheet in ink; null for a family that is its sheet alone. */
+                        public dev.vexelray.gui.core.IconSource emblem() {
+                            return emblem < 0 ? null : (px, tint) -> AtlasLayout.cell(emblem, tint);
+                        }
+
+                        /** The family named {@code file} in the set, or null if there is none. */
+                        public static FileFamily named(String file) {
+                            for (FileFamily family : values()) {
+                                if (family.file.equals(file)) {
+                                    return family;
+                                }
+                            }
+                            return null;
+                        }
+                    }
+                    """);
+            return s.toString();
+        }
+
+        private static String layout(int height) {
+            return HEADER + "package " + PACKAGE + ";\n\n" + """
+                    import dev.vexelray.canvas.Color;
+                    import dev.vexelray.gui.core.ImageField;
+                    import dev.vexelray.gui.core.ImageRegion;
+
+                    /** Where each cell of the file-icon atlas is. Generated by {@code vexelray-icons/tools/Bake.java} with the atlas. */
+                    final class AtlasLayout {
+
+                        static final int WIDTH = %d;
+                        static final int HEIGHT = %d;
+                        static final int INNER = %d;
+                        static final int SPREAD = %d;
+                        static final int CELL = INNER + 2 * SPREAD;
+                        static final int COLUMNS = %d;
+
+                        private AtlasLayout() {
+                        }
+
+                        static ImageField cell(int cell, Color tint) {
+                            int x = (cell %% COLUMNS) * CELL;
+                            int y = (cell / COLUMNS) * CELL;
+                            ImageRegion region = new ImageRegion((float) x / WIDTH, (float) y / HEIGHT,
+                                    (float) (x + CELL) / WIDTH, (float) (y + CELL) / HEIGHT);
+                            return new ImageField(FileIconAtlas.INSTANCE, region, CELL, SPREAD, tint);
+                        }
+                    }
+                    """.formatted(WIDTH, height, INNER, SPREAD, COLUMNS);
         }
     }
 
@@ -313,9 +523,10 @@ public final class Bake {
 
     private static final String HEADER = "// Generated by vexelray-icons/tools/Bake.java. Do not edit: bake again.\n";
 
-    /** {@code pin-up} as {@code PIN_UP}. */
+    /** {@code pin-up} as {@code PIN_UP}; a name that starts with a number has it moved last: {@code 3d-models}, {@code MODELS_3D}. */
     static String constant(String name) {
-        return name.toUpperCase(Locale.ROOT).replace('-', '_');
+        String s = name.replaceFirst("^([0-9][a-z0-9]*)-(.+)$", "$2-$1");
+        return s.toUpperCase(Locale.ROOT).replace('-', '_');
     }
 
     private static int ceil(int n, int per) {

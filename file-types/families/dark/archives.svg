@@ -1,0 +1,17 @@
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<clipPath id="carchive49">
+<rect x="1.5" y="2.5" width="13" height="3" rx="1"/>
+<rect x="2.5" y="6.5" width="11" height="7.5" rx="1"/>
+</clipPath>
+</defs>
+<g>
+<g fill="#e2ac6b">
+<rect x="1.5" y="2.5" width="13" height="3" rx="1"/>
+<rect x="2.5" y="6.5" width="11" height="7.5" rx="1"/>
+</g>
+<g clip-path="url(#carchive49)">
+<rect x="7" y="0" width="2" height="16" fill="#15111d"/>
+</g>
+</g>
+</svg>

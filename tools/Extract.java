@@ -78,6 +78,7 @@ public class Extract {
         x.utility(in.resolve("UtilityChromeSmall.dc.html"), "utility/small");
         x.fileTypes(in.resolve("FileTypes.dc.html"), "file-types/dark");
         x.fileTypes(in.resolve("FileTypesLight.dc.html"), "file-types/light");
+        x.families(in.resolve("FileFamilies.dc.html"), in.resolve("FileAnatomy.dc.html"), "file-types/families");
         x.java(in.resolve("JavaIcons.dc.html"), "java/dark");
         x.java(in.resolve("JavaIconsLight.dc.html"), "java/light");
         x.apps(in.resolve("Main.dc.html"), "apps");
@@ -144,6 +145,122 @@ public class Extract {
     private void writeLarge(String dir, Token t, String group) throws IOException {
         String name = t.inner().isEmpty() ? singular(group) : t.inner().toLowerCase(Locale.ROOT);
         write(dir + "/" + name + ".svg", t.svg());
+    }
+
+    private static final Pattern SILHOUETTE = Pattern.compile("<g fill=\"(#[0-9a-fA-F]{3,8})\">(.*?)</g></svg>", Pattern.DOTALL);
+    private static final Pattern FAMILY = Pattern.compile(
+            "<g fill=\"(#[0-9a-fA-F]{3,8})\">(.*?)</g><g clip-path=\"url\\(#[^)]+\\)\">(.*?)</g></g></svg>", Pattern.DOTALL);
+    private static final Pattern INK = Pattern.compile("(?:fill|stroke)=\"(#[0-9a-fA-F]{3,8})\"");
+
+    /** One family drawing taken apart: the sheet's hue and shapes, the emblem's ink and shapes. */
+    record Family(String hue, String sheet, String ink, String emblem) {
+        static Family of(String svg) {
+            Matcher m = FAMILY.matcher(svg);
+            if (!m.find()) return null;
+            Matcher ink = INK.matcher(m.group(3));
+            return new Family(m.group(1), m.group(2), ink.find() ? ink.group(1) : "", m.group(3));
+        }
+        /** The emblem as a mask's content: the ink paints it, and the hue, where it is drawn back over the ink, cuts. */
+        String emblemShapes() {
+            String s = ink.isEmpty() ? emblem : emblem.replace("\"" + ink + "\"", "\"#fff\"");
+            return s.replace("\"" + hue + "\"", "\"#000\"");
+        }
+    }
+
+    /**
+     * The families: a card per family, its one drawing (a 16-unit grid) at 48, 24 and 16, its name and the extensions
+     * it covers; then every family again at 24 and 16, the dark row and then the light, in the same order. A drawing
+     * is a sheet filled with the family's hue and an emblem in ink, clipped to the sheet. The anatomy board names the
+     * sheets, one drawing over each name.
+     *
+     * Writes each family in colour, dark and light; each sheet and each emblem alone, as a mask to bake into a
+     * distance field; and {@code families.tsv}, the palette and the extensions, which is all the rest of an icon.
+     */
+    void families(Path file, Path anatomy, String dir) throws IOException {
+        Map<String, String> silhouettes = new LinkedHashMap<>();
+        String drawn = null;
+        for (Token t : load(anatomy)) {
+            if (t.isSvg()) {
+                drawn = t.width() == 40 ? t.svg() : null;
+            } else if (drawn != null && t.text().matches("[a-z]+")) {
+                Matcher m = SILHOUETTE.matcher(drawn);
+                if (m.find()) silhouettes.put(m.group(2), t.text());
+                drawn = null;
+            }
+        }
+
+        List<Token> tokens = load(file);
+        List<String> names = new ArrayList<>();
+        List<String> cards = new ArrayList<>();
+        Map<String, String> extensions = new TreeMap<>();
+        List<String> card = new ArrayList<>();
+        List<String> rows = new ArrayList<>();
+        boolean inRows = false;
+        for (Token t : tokens) {
+            if (t.isSvg()) {
+                (inRows ? rows : card).add(t.svg());
+            } else if (t.text().startsWith("All families")) {
+                inRows = true;
+            } else if (!inRows && card.size() == 3) {
+                if (!sameDrawing(card.get(0), card.get(1)) || !sameDrawing(card.get(0), card.get(2))) {
+                    System.err.println(page + " " + t.text() + ": drawn differently at 48, 24 and 16; kept the 48");
+                }
+                names.add(slug(t.text()));
+                cards.add(card.get(0));
+                card.clear();
+            } else if (!inRows && card.isEmpty() && !names.isEmpty() && t.text().matches("[a-z0-9]+( [a-z0-9]+)*")
+                    // Unknown's line says what it is rather than listing extensions.
+                    && !names.getLast().equals("unknown")) {
+                extensions.put(names.getLast(), t.text());
+            }
+        }
+        int n = names.size();
+        if (rows.size() != 4 * n) {
+            System.err.println("skipped " + page + ": " + rows.size() + " drawings in the rows, expected " + 4 * n);
+            return;
+        }
+
+        StringBuilder tsv = new StringBuilder("family\tsheet\tdark-hue\tdark-ink\tlight-hue\tlight-ink\textensions\n");
+        for (int i = 0; i < n; i++) {
+            String name = names.get(i);
+            String dark24 = rows.get(2 * i), dark16 = rows.get(2 * i + 1);
+            String light24 = rows.get(2 * n + 2 * i), light16 = rows.get(2 * n + 2 * i + 1);
+            if (!sameDrawing(dark24, cards.get(i)) || !sameDrawing(dark16, cards.get(i))) {
+                System.err.println(page + " " + name + ": the dark row is not the card's drawing; kept the card's");
+            }
+            write(dir + "/dark/" + name + ".svg", cards.get(i));
+            writeSmall(dir + "/light", name, light24, light16);
+
+            Family dark = Family.of(cards.get(i)), light = Family.of(light24);
+            if (dark == null || light == null) {
+                System.err.println(page + " " + name + ": not a sheet and an emblem; no masks or palette");
+                continue;
+            }
+            if (!dark.sheet().equals(light.sheet()) || !dark.emblemShapes().equals(light.emblemShapes())) {
+                System.err.println(page + " " + name + ": dark and light differ in more than colour");
+            }
+            String sheet = silhouettes.get(dark.sheet());
+            if (sheet == null) {
+                System.err.println(page + " " + name + ": its sheet is none of the anatomy board's; named for the family");
+                sheet = name;
+            }
+            write(dir + "/sheet/" + sheet + ".svg", mask("", "<g fill=\"currentColor\">" + dark.sheet() + "</g>"));
+            if (!dark.emblem().isEmpty()) {
+                write(dir + "/emblem/" + name + ".svg", mask("<defs><clipPath id=\"sheet\">" + dark.sheet() + "</clipPath>"
+                        + "<mask id=\"emblem\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"16\" height=\"16\">"
+                        + "<rect width=\"16\" height=\"16\" fill=\"#000\"/>" + dark.emblemShapes() + "</mask></defs>",
+                        "<g clip-path=\"url(#sheet)\"><g mask=\"url(#emblem)\"><rect width=\"16\" height=\"16\" fill=\"currentColor\"/></g></g>"));
+            }
+            tsv.append(String.join("\t", name, sheet, dark.hue(), dark.ink(), light.hue(), light.ink(),
+                    extensions.getOrDefault(name, ""))).append('\n');
+        }
+        put(dir + "/families.tsv", tsv.toString());
+    }
+
+    /** A 16-unit drawing in {@code currentColor}, tinted the canvas's ink until whoever draws it says otherwise. */
+    private static String mask(String defs, String body) {
+        return "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" color=\"#e9ecf2\">"
+                + defs + body + "</svg>";
     }
 
     /**
@@ -243,7 +360,10 @@ public class Extract {
     }
 
     private void write(String rel, String svg) throws IOException {
-        String doc = standalone(svg);
+        put(rel, standalone(svg));
+    }
+
+    private void put(String rel, String doc) throws IOException {
         if (written.containsKey(rel)) {
             if (!written.get(rel).equals(doc)) System.err.println("two different drawings want " + rel + "; kept the first");
             return;

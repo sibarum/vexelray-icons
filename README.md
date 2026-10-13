@@ -18,7 +18,8 @@ edited by hand, so the canvas is where a drawing changes and a run of the tool i
 | --- | --- | --- |
 | `apps/` | Icons | Suite app icons (`Main`) |
 | `utility/` | Utility icons | Utility icons, large and small; and large and small: chrome, edit, files, transport |
-| `file-types/` | File types | File type icons, dark and light |
+| `file-types/families/` | File types | File type families (SDF); the sheets' names from How a family icon is built |
+| `file-types/{dark,light}/` | File types | File type icons, dark and light (the "Before" row: per-extension) |
 | `java/` | Java & Maven | Java and Maven icons, dark and light |
 | `marks/` | (an earlier canvas) | the first ten marks, kept as they were |
 
@@ -35,7 +36,13 @@ utility/
     large/<name>-mask.svg        the same as one solid shape, details knocked out, to be tinted
     small/<name>.svg             16-unit pixel grid, redrawn rather than shrunk: true 16 px, and 32 px at 2x
     small/<name>-mask.svg
-file-types/{dark,light}/
+file-types/families/             one icon per family of file, 24 of them, on a 16-unit grid for every size
+    dark/<family>.svg            a sheet filled with the family's hue, its emblem carved out in ink
+    light/<family>.svg           the same with the light palette row
+    sheet/<silhouette>.svg       the eight sheets (page, folder, window, box, disc, nut, envelope, calendar), as masks
+    emblem/<family>.svg          each family's emblem alone, clipped to its sheet, as a mask (folders has none)
+    families.tsv                 per family: its sheet, its dark and light hue and ink, the extensions it covers
+file-types/{dark,light}/         the per-extension set from before the families (the canvas's "Before")
     <ext>.svg                    one per extension, 123 of them, plus folder.svg and file.svg (unknown)
     small/<kind>.svg             one per kind of file (documents, images, source-code, ...), for 24 px and under,
                                  where the band drops its text and the file name beside it says the type
@@ -48,6 +55,7 @@ java/{dark,light}/
 marks/                           the first generation: ten marks on a 96 px grid (see below)
 sheets/                          contact sheets of each set, to find an icon by sight; made by tools/Sheet.java
                                  atlas.png: every mask as the distance field Bake.java made of it
+                                 file-icons-atlas.png: the families' sheets and emblems, likewise
 tools/                           Extract.java, Sheet.java and Bake.java
 ```
 
@@ -73,6 +81,11 @@ navigate and transform, input devices, layout, accept, decline, values, edit, tr
 **A mask is tinted by its `color`.** Its one fill is `currentColor`, and the root carries `color="#e9ecf2"`, the
 canvas's ink. To draw it in another colour, change that attribute before rasterising.
 
+**A family icon is two fields and a palette row.** The canvas builds every family from its sheet and its emblem as
+distance fields, and two colours per theme from `families.tsv`; hover, focus, selection and height are computed from
+the sheet field, so nothing per state is stored. `dark/` and `light/` are those two fields already composed, for a
+renderer that draws SVG. The families share sheets, so a sheet is written once, under its own name.
+
 **File-type and file icons print their extension** in IBM Plex Mono. A renderer without that face falls back to
 another monospace.
 
@@ -86,10 +99,12 @@ another monospace.
    project/UtilityLarge.dc.html       project/UtilitySmall.dc.html
    project/UtilityChromeLarge.dc.html project/UtilityChromeSmall.dc.html
    project/FileTypes.dc.html          project/FileTypesLight.dc.html
+   project/FileFamilies.dc.html       project/FileAnatomy.dc.html
    project/JavaIcons.dc.html          project/JavaIconsLight.dc.html
    ```
 
-   The other boards (Anatomy, Library, InPlace, UtilityInPlace, VexExplorer, RootFlow, JavaTree) only show the art
+   (FileAnatomy only for the sheets' names.) The other boards (Anatomy, Library, InPlace, UtilityInPlace,
+   VexExplorer, RootFlow, FileStates, FileInList, JavaTree) only show the art
    in use and hold nothing to extract. If the canvas has gained an artboard, `project/canvas.json` lists every
    board; a new one wants a line in `Extract.java`, here, and in the table under [Where it comes from](#where-it-comes-from).
    New icons drawn on an existing artboard need nothing more than this run.
@@ -109,20 +124,24 @@ another monospace.
    java --enable-native-access=ALL-UNNAMED -cp "$IL" tools/Sheet.java utility/large 48 sheets/utility-large.png
    ```
 
-   The other sheets are `apps 48`, `java/dark 48`, `java/light 48`, `file-types/dark 48` and `file-types/light 48`,
+   The other sheets are `apps 48`, `java/dark 48`, `java/light 48`, `file-types/dark 48`, `file-types/light 48`, and
+   `file-types/families/dark`, `light`, `sheet` and `emblem`, each at 48,
    each written to `sheets/` under the folder's name with `/` as `-`.
-4. Rebake the icon atlas if any mask changed or was added (needs imagelib and vexelray-canvas in the local Maven
-   repository; the class path separator is `;` even from Git Bash, since `java` is a Windows program):
+4. Rebake the atlases if any mask, sheet or emblem changed or was added (needs imagelib and vexelray-canvas in the
+   local Maven repository; the class path separator is `;` even from Git Bash, since `java` is a Windows program):
 
    ```
    VC=~/.m2/repository/dev/vexelray/vexelray-canvas/0.1.0-SNAPSHOT/vexelray-canvas-0.1.0-SNAPSHOT.jar
-   java --enable-native-access=ALL-UNNAMED -cp "$(cygpath -w "$IL");$(cygpath -w "$VC")" tools/Bake.java . ../vexelray-gui/vexelray-gui-icons
+   java --enable-native-access=ALL-UNNAMED -cp "$(cygpath -w "$IL");$(cygpath -w "$VC")" tools/Bake.java . ../vexelray-gui
    ```
 
-   It writes the atlas, the generated `Icon` enum and `AtlasLayout` into `vexelray-gui-icons`, and
-   `sheets/atlas.png` here. A new icon becomes a new `Icon` constant (`tb-exit` is `Icon.TB_EXIT`); the ordinals of
-   those after it shift, which is expected. Check it still builds with `mvn -pl vexelray-gui-icons install` in
-   `vexelray-gui`, and commit there too.
+   It bakes two atlases. The utility masks go into `vexelray-gui-icons`: the atlas, the generated `Icon` enum and
+   `AtlasLayout`, and `sheets/atlas.png` here. A new icon becomes a new `Icon` constant (`tb-exit` is
+   `Icon.TB_EXIT`); the ordinals of those after it shift, which is expected. The families' sheets and emblems go
+   into `vexelray-gui-file-icons`, an atlas of their own (only a file browser draws them): the atlas, the generated
+   `FileSheet` and `FileFamily` enums and `AtlasLayout`, and `sheets/file-icons-atlas.png` here. Only the shapes are
+   baked; `families.tsv`'s colours are not. Each output is written only if its bytes changed. Check both still build
+   with `mvn -pl vexelray-gui-icons,vexelray-gui-file-icons install` in `vexelray-gui`, and commit there too.
 5. Bring the copies up to date.
 
 ## Copies
@@ -130,8 +149,8 @@ another monospace.
 | Project | Holds | As |
 | --- | --- | --- |
 | vexelray-gui (icons) | every `utility/{small,large}/*-mask.svg`, baked | `vexelray-gui-icons/src/main/resources/dev/vexelray/gui/icons/icons.rgba` and the generated `Icon` enum: the set every widget and application draws from, as distance fields. Rebaked by `tools/Bake.java`, never copied by hand |
+| vexelray-gui (file icons) | `file-types/families/sheet/*.svg` and `emblem/*.svg`, baked, and the family-to-sheet column of `families.tsv` | `vexelray-gui-file-icons/src/main/resources/dev/vexelray/gui/fileicons/file-icons.rgba` and the generated `FileSheet` and `FileFamily` enums: the shapes only, as distance fields; the colours are the application's. Rebaked by `tools/Bake.java`, never copied by hand |
 | mainframe | `apps/mainframe/*` | `src/main/rc/mainframe[-window\|-file][-light].svg`, and `mainframe.ico` from it |
-| vex-suite-common | `utility/small/settings-mask.svg`, `quality-low-mask.svg`, `quality-high-mask.svg` and the eight `filter-*-mask.svg` | `src/main/resources/dev/sibarum/suite/view/icons/`: the viewer's Settings tile and menu, in Pix and Vexplore, drawn as distance fields |
 | Pix | `apps/pix/*` | `src/main/rc/pix*.svg`, `pix.ico` |
 | vexplore | `apps/vexplore/*` | `src/main/rc/vexplore*.svg`, `vexplore.ico`, `vexplore-window.ico` |
 | calculator-vexel-demo | `apps/calculator/*` | `src/main/rc/calculator*.svg`, `calculator.ico`, `calculator-window.ico` |

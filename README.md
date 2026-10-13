@@ -131,7 +131,6 @@ another monospace.
 | --- | --- | --- |
 | vexelray-gui (icons) | every `utility/{small,large}/*-mask.svg`, baked | `vexelray-gui-icons/src/main/resources/dev/vexelray/gui/icons/icons.rgba` and the generated `Icon` enum: the set every widget and application draws from, as distance fields. Rebaked by `tools/Bake.java`, never copied by hand |
 | mainframe | `apps/mainframe/*` | `src/main/rc/mainframe[-window\|-file][-light].svg`, and `mainframe.ico` from it |
-| mainframe | `utility/small/settings-mask.svg`, `grip-mask.svg`, `new-mask.svg`; `file-types/dark/folder.svg` | `src/main/resources/dev/mainframe/icons/` |
 | vex-suite-common | `utility/small/settings-mask.svg`, `quality-low-mask.svg`, `quality-high-mask.svg` and the eight `filter-*-mask.svg` | `src/main/resources/dev/sibarum/suite/view/icons/`: the viewer's Settings tile and menu, in Pix and Vexplore, drawn as distance fields |
 | Pix | `apps/pix/*` | `src/main/rc/pix*.svg`, `pix.ico` |
 | vexplore | `apps/vexplore/*` | `src/main/rc/vexplore*.svg`, `vexplore.ico`, `vexplore-window.ico` |

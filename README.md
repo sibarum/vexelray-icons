@@ -152,9 +152,11 @@ another monospace.
 | vexelray-gui (file icons) | `file-types/families/sheet/*.svg` and `emblem/*.svg`, baked, and the family-to-sheet column of `families.tsv` | `vexelray-gui-file-icons/src/main/resources/dev/vexelray/gui/fileicons/file-icons.rgba` and the generated `FileSheet` and `FileFamily` enums: the shapes only, as distance fields; the colours are the application's. Rebaked by `tools/Bake.java`, never copied by hand |
 | mainframe | `apps/mainframe/*` | `src/main/rc/mainframe[-window\|-file][-light].svg`, and `mainframe.ico` from it |
 | Pix | `apps/pix/*` | `src/main/rc/pix*.svg`, `pix.ico` |
+| Pix | `file-types/families/dark/{images,vector-graphics}.svg` | `src/main/rc/file-<family>.svg`, and `file-<family>.ico` from each: the Explorer icons of the file types it registers |
 | vexplore | `apps/vexplore/*` | `src/main/rc/vexplore*.svg`, `vexplore.ico`, `vexplore-window.ico` |
 | calculator-vexel-demo | `apps/calculator/*` | `src/main/rc/calculator*.svg`, `calculator.ico`, `calculator-window.ico` |
 | text-editor-vexel-demo | `apps/vex/*` | `src/main/rc/vex*.svg`, `editor.ico` |
+| text-editor-vexel-demo | `file-types/families/dark/{plain-text,data-and-config,source-code,scripts}.svg` | `src/main/rc/file-<family>.svg`, and `file-<family>.ico` from each: the Explorer icons of the file types it registers |
 | vexelray-gui (demo) | `marks/vexelray-marks-sheet.png`, `marks/svg/chem.svg` | `vexelray-gui-demo/src/main/resources/demo/marks-sheet.png`, `mark.svg` |
 
 An application's `.ico` is made from its SVG by `vex-suite-common/tools/Ico.java`; that README says how.

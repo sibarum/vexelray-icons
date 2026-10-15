@@ -138,9 +138,10 @@ another monospace.
    It bakes two atlases. The utility masks go into `vexelray-gui-icons`: the atlas, the generated `Icon` enum and
    `AtlasLayout`, and `sheets/atlas.png` here. A new icon becomes a new `Icon` constant (`tb-exit` is
    `Icon.TB_EXIT`); the ordinals of those after it shift, which is expected. The families' sheets and emblems go
-   into `vexelray-gui-file-icons`, an atlas of their own (only a file browser draws them): the atlas, the generated
-   `FileSheet` and `FileFamily` enums and `AtlasLayout`, and `sheets/file-icons-atlas.png` here. Only the shapes are
-   baked; `families.tsv`'s colours are not. Each output is written only if its bytes changed. Check both still build
+   into `vexelray-gui-file-icons`, an atlas of their own (only an application that shows files draws them): the atlas, the generated
+   `FileSheet` and `FileFamily` enums and `AtlasLayout`, and `sheets/file-icons-atlas.png` here. `FileFamily` carries
+   each family's row of `families.tsv` too, its colours and extensions, so a change to the table alone rewrites only
+   that enum. Each output is written only if its bytes changed. Check both still build
    with `mvn -pl vexelray-gui-icons,vexelray-gui-file-icons install` in `vexelray-gui`, and commit there too.
 5. Bring the copies up to date.
 
@@ -149,7 +150,7 @@ another monospace.
 | Project | Holds | As |
 | --- | --- | --- |
 | vexelray-gui (icons) | every `utility/{small,large}/*-mask.svg`, baked | `vexelray-gui-icons/src/main/resources/dev/vexelray/gui/icons/icons.rgba` and the generated `Icon` enum: the set every widget and application draws from, as distance fields. Rebaked by `tools/Bake.java`, never copied by hand |
-| vexelray-gui (file icons) | `file-types/families/sheet/*.svg` and `emblem/*.svg`, baked, and the family-to-sheet column of `families.tsv` | `vexelray-gui-file-icons/src/main/resources/dev/vexelray/gui/fileicons/file-icons.rgba` and the generated `FileSheet` and `FileFamily` enums: the shapes only, as distance fields; the colours are the application's. Rebaked by `tools/Bake.java`, never copied by hand |
+| vexelray-gui (file icons) | `file-types/families/sheet/*.svg` and `emblem/*.svg`, baked, and `families.tsv` | `vexelray-gui-file-icons/src/main/resources/dev/vexelray/gui/fileicons/file-icons.rgba` and the generated `FileSheet` and `FileFamily` enums: the shapes as distance fields, and each family's palette row and extensions, which `FileIconView` draws with. Rebaked by `tools/Bake.java`, never copied by hand |
 | mainframe | `apps/mainframe/*` | `src/main/rc/mainframe[-window\|-file][-light].svg`, and `mainframe.ico` from it |
 | Pix | `apps/pix/*` | `src/main/rc/pix*.svg`, `pix.ico` |
 | Pix | `file-types/families/dark/{images,vector-graphics}.svg` | `src/main/rc/file-<family>.svg`, and `file-<family>.ico` from each: the Explorer icons of the file types it registers |

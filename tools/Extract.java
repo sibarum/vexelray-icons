@@ -82,6 +82,7 @@ public class Extract {
         x.java(in.resolve("JavaIcons.dc.html"), "java/dark");
         x.java(in.resolve("JavaIconsLight.dc.html"), "java/light");
         x.apps(in.resolve("Main.dc.html"), "apps");
+        x.windowKinds(in.resolve("VexTerminal.dc.html"), "apps/vex/terminal");
         System.out.println(x.written.size() + " files");
     }
 
@@ -342,6 +343,48 @@ public class Extract {
         for (Map.Entry<Integer, String> e : sized.entrySet()) {
             if (!sameDrawing(e.getValue(), icons.get(0))) {
                 write(dir + "/" + app + "/primary-" + e.getKey() + ".svg", e.getValue());
+            }
+        }
+    }
+
+    /**
+     * Candidate window kinds of one application: a letter, the candidate's name, a line on it, then its row of sizes
+     * dark (96 first) and the same row light, then a taskbar of other applications' icons beside it, which is skipped.
+     * The 96 is the drawing; a smaller one is written only where it was drawn apart, as {@code <name>-<size>}.
+     */
+    void windowKinds(Path file, String dir) throws IOException {
+        List<Token> tokens = load(file);
+        String name = null;
+        List<Token> row = new ArrayList<>();
+        for (int i = 0; i < tokens.size(); i++) {
+            Token t = tokens.get(i);
+            if (!t.isSvg() && t.text().matches("[A-Z]") && i + 1 < tokens.size() && !tokens.get(i + 1).isSvg()) {
+                windowKind(dir, name, row);
+                name = slug(tokens.get(i + 1).text());
+                row.clear();
+            } else if (!t.isSvg() && t.text().startsWith("taskbar")) {
+                windowKind(dir, name, row);
+                name = null;
+                row.clear();
+            } else if (t.isSvg() && name != null) {
+                row.add(t);
+            }
+        }
+        windowKind(dir, name, row);
+    }
+
+    private void windowKind(String dir, String name, List<Token> row) throws IOException {
+        if (name == null) return;
+        if (row.size() != 10 || row.get(0).width() != 96 || row.get(5).width() != 96) {
+            System.err.println("skipped " + page + " " + name + ": " + row.size() + " icons, expected 96 to 16 dark and light");
+            return;
+        }
+        for (int half = 0; half < 2; half++) {
+            String base = dir + "/" + name + (half == 0 ? "" : "-light");
+            write(base + ".svg", row.get(half * 5).svg());
+            for (int k = 1; k < 5; k++) {
+                Token t = row.get(half * 5 + k);
+                if (!sameDrawing(t.svg(), row.get(half * 5).svg())) write(base + "-" + t.width() + ".svg", t.svg());
             }
         }
     }

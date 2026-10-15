@@ -17,6 +17,7 @@ edited by hand, so the canvas is where a drawing changes and a run of the tool i
 | Folder | Canvas page | Artboard |
 | --- | --- | --- |
 | `apps/` | Icons | Suite app icons (`Main`) |
+| `apps/vex/terminal/` | Icons | Vex terminal window (`VexTerminal`): the candidates, each dark and light |
 | `utility/` | Utility icons | Utility icons, large and small; and large and small: chrome, edit, files, transport |
 | `file-types/families/` | File types | File type families (SDF); the sheets' names from How a family icon is built |
 | `file-types/{dark,light}/` | File types | File type icons, dark and light (the "Before" row: per-extension) |
@@ -31,6 +32,8 @@ apps/<app>/                      calculator, fluid-experiments, mainframe, new-a
     window.svg                   a window of it, where the taskbar shows windows apart from the app
     file.svg                     a file it owns, with the extension in its band
     *-light.svg                  each of those for light taskbars and desktops; the plain ones are for dark
+apps/vex/terminal/               Vex's terminal windows, one per candidate on the board: prompt (a live command line),
+                                 output-log (output only, as a Run shows), vex-prompt; each with its -light
 utility/
     large/<name>.svg             64-unit grid, colour: toolbars, 30 px art on a 52 px button
     large/<name>-mask.svg        the same as one solid shape, details knocked out, to be tinted
@@ -101,6 +104,7 @@ another monospace.
    project/FileTypes.dc.html          project/FileTypesLight.dc.html
    project/FileFamilies.dc.html       project/FileAnatomy.dc.html
    project/JavaIcons.dc.html          project/JavaIconsLight.dc.html
+   project/VexTerminal.dc.html
    ```
 
    (FileAnatomy only for the sheets' names.) The other boards (Anatomy, Library, InPlace, UtilityInPlace,
@@ -157,7 +161,8 @@ another monospace.
 | vexplore | `apps/vexplore/*` | `src/main/rc/vexplore*.svg`, `vexplore.ico`, `vexplore-window.ico` |
 | calculator-vexel-demo | `apps/calculator/*` | `src/main/rc/calculator*.svg`, `calculator.ico`, `calculator-window.ico` |
 | text-editor-vexel-demo | `apps/vex/*` | `src/main/rc/vex*.svg`, `editor.ico` |
-| text-editor-vexel-demo | `file-types/families/dark/{plain-text,data-and-config,source-code,scripts}.svg` | `src/main/rc/file-<family>.svg`, and `file-<family>.ico` from each: the Explorer icons of the file types it registers |
+| text-editor-vexel-demo | `apps/vex/terminal/prompt[-light].svg` | `src/main/rc/vex-terminal[-light].svg`, and `vex-terminal.ico` from the dark one: the Explorer icon of the scripts it registers (.sh, .bash, .psd1) |
+| text-editor-vexel-demo | `file-types/families/dark/{plain-text,data-and-config,source-code}.svg` | `src/main/rc/file-<family>.svg`, and `file-<family>.ico` from each: the Explorer icons of the file types it registers |
 | vexelray-gui (demo) | `marks/vexelray-marks-sheet.png`, `marks/svg/chem.svg` | `vexelray-gui-demo/src/main/resources/demo/marks-sheet.png`, `mark.svg` |
 
 An application's `.ico` is made from its SVG by `vex-suite-common/tools/Ico.java`; that README says how.

@@ -75,7 +75,7 @@ chevrons (chevron-up, -down, -left, -right), home and refresh, check, success, c
 set (cut, copy, paste, search, link, filter), trash, info and question, file, folder, folder-add, save-as and bookmark,
 eye and eye-off, and the transport (play, pause, stop, record, step, step-back, faster, slower, skip-next, reset),
 then the theme switches (day, night, theme-dark, theme-light) and the title-bar buttons (tb-minimize, tb-maximize,
-tb-windowed, tb-exit). Each one's group hue is on the canvas: file actions, window and system, notification, capture and media, automation,
+tb-windowed, tb-exit), and the transforms (rotate-cw, rotate-ccw, mirror-h, mirror-v, skew). Each one's group hue is on the canvas: file actions, window and system, notification, capture and media, automation,
 navigate and transform, input devices, layout, accept, decline, values, edit, transport.
 
 **A mask is tinted by its `color`.** Its one fill is `currentColor`, and the root carries `color="#e9ecf2"`, the

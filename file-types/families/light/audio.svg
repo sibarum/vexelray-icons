@@ -11,9 +11,8 @@
 <path d="M9.5 1.2L12.8 4.5H10A0.5 0.5 0 0 1 9.5 4Z"/>
 </g>
 <g clip-path="url(#caudio90)">
-<circle cx="6.6" cy="12" r="1.65" fill="#ffffff"/>
-<rect x="7.5" y="7.25" width="1.5" height="4.9" rx="0.3" fill="#ffffff"/>
-<path d="M9 7.25Q11.25 7.75 11.25 10.25Q10.6 9.1 9 8.9Z" fill="#ffffff"/>
+<ellipse cx="7.15" cy="11.8" rx="2.15" ry="1.6" transform="rotate(-22 7.15 11.8)" fill="#ffffff"/>
+<path d="M7.35 11.6V7.4Q7.35 6.9 7.85 6.9H8.85Q11.05 7.6 11.05 9.9Q11.05 10.7 10.65 11.3Q10.55 9.4 8.85 9.0V11.6Z" fill="#ffffff"/>
 </g>
 </g>
 </svg>

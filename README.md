@@ -164,6 +164,7 @@ another monospace.
 | text-editor-vexel-demo | `apps/vex/terminal/prompt[-light].svg` | `src/main/rc/vex-terminal[-light].svg`, and `vex-terminal.ico` from the dark one: the Explorer icon of the scripts it registers (.sh, .bash, .psd1) |
 | text-editor-vexel-demo | `file-types/families/dark/{plain-text,data-and-config,source-code}.svg` | `src/main/rc/file-<family>.svg`, and `file-<family>.ico` from each: the Explorer icons of the file types it registers |
 | vexelray-gui (demo) | `marks/vexelray-marks-sheet.png`, `marks/svg/chem.svg` | `vexelray-gui-demo/src/main/resources/demo/marks-sheet.png`, `mark.svg` |
+| vexelray-dist (landing page) | `marks/svg/vexelray.svg` | `site/vexelray.svg`, the `site.logo` of `installer-suite.json`: the header and tab icon of <https://sibarum.github.io>, copied there as `img/logo.svg` by the generator |
 
 An application's `.ico` is made from its SVG by `vex-suite-common/tools/Ico.java`; that README says how.
 

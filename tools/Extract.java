@@ -83,6 +83,8 @@ public class Extract {
         x.java(in.resolve("JavaIconsLight.dc.html"), "java/light");
         x.apps(in.resolve("Main.dc.html"), "apps");
         x.windowKinds(in.resolve("VexTerminal.dc.html"), "apps/vex/terminal");
+        x.windowKinds(in.resolve("Maistro.dc.html"), "apps/maistro");
+        x.windowKinds(in.resolve("Inspector.dc.html"), "apps/inspector");
         System.out.println(x.written.size() + " files");
     }
 

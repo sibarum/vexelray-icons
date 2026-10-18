@@ -18,6 +18,8 @@ edited by hand, so the canvas is where a drawing changes and a run of the tool i
 | --- | --- | --- |
 | `apps/` | Icons | Suite app icons (`Main`) |
 | `apps/vex/terminal/` | Icons | Vex terminal window (`VexTerminal`): the candidates, each dark and light |
+| `apps/maistro/` | Icons | Maistro app icon (`Maistro`): its one candidate, dark and light |
+| `apps/inspector/` | Icons | VexelRay Inspector app icon (`Inspector`): the three candidates, each dark and light |
 | `utility/` | Utility icons | Utility icons, large and small; and large and small: chrome, edit, files, transport |
 | `file-types/families/` | File types | File type families (SDF); the sheets' names from How a family icon is built |
 | `file-types/{dark,light}/` | File types | File type icons, dark and light (the "Before" row: per-extension) |
@@ -34,6 +36,9 @@ apps/<app>/                      calculator, fluid-experiments, mainframe, new-a
     *-light.svg                  each of those for light taskbars and desktops; the plain ones are for dark
 apps/vex/terminal/               Vex's terminal windows, one per candidate on the board: prompt (a live command line),
                                  output-log (output only, as a Run shows), vex-prompt; each with its -light
+apps/maistro/                    Maistro's candidates, named by the board: app-in-the-graph; with its -light
+apps/inspector/                  the Inspector's: loupe-on-the-works (the one in use), movement, pick-a-part; each with
+                                 its -light
 utility/
     large/<name>.svg             64-unit grid, colour: toolbars, 30 px art on a 52 px button
     large/<name>-mask.svg        the same as one solid shape, details knocked out, to be tinted
@@ -78,7 +83,7 @@ chevrons (chevron-up, -down, -left, -right), home and refresh, check, success, c
 set (cut, copy, paste, search, link, filter), trash, info and question, file, folder, folder-add, save-as and bookmark,
 eye and eye-off, and the transport (play, pause, stop, record, step, step-back, faster, slower, skip-next, reset),
 then the theme switches (day, night, theme-dark, theme-light) and the title-bar buttons (tb-minimize, tb-maximize,
-tb-windowed, tb-exit), and the transforms (rotate-cw, rotate-ccw, mirror-h, mirror-v, skew). Each one's group hue is on the canvas: file actions, window and system, notification, capture and media, automation,
+tb-windowed, tb-exit), and the transforms (rotate-cw, rotate-ccw, mirror-h, mirror-v, skew, orientation-reset). Each one's group hue is on the canvas: file actions, window and system, notification, capture and media, automation,
 navigate and transform, input devices, layout, accept, decline, values, edit, transport.
 
 **A mask is tinted by its `color`.** Its one fill is `currentColor`, and the root carries `color="#e9ecf2"`, the
@@ -104,7 +109,8 @@ another monospace.
    project/FileTypes.dc.html          project/FileTypesLight.dc.html
    project/FileFamilies.dc.html       project/FileAnatomy.dc.html
    project/JavaIcons.dc.html          project/JavaIconsLight.dc.html
-   project/VexTerminal.dc.html
+   project/VexTerminal.dc.html        project/Maistro.dc.html
+   project/Inspector.dc.html
    ```
 
    (FileAnatomy only for the sheets' names.) The other boards (Anatomy, Library, InPlace, UtilityInPlace,
@@ -161,6 +167,8 @@ another monospace.
 | vexplore | `apps/vexplore/*` | `src/main/rc/vexplore*.svg`, `vexplore.ico`, `vexplore-window.ico` |
 | calculator-vexel-demo | `apps/calculator/*` | `src/main/rc/calculator*.svg`, `calculator.ico`, `calculator-window.ico` |
 | text-editor-vexel-demo | `apps/vex/*` | `src/main/rc/vex*.svg`, `editor.ico` |
+| vexelray-maistro | `apps/maistro/app-in-the-graph[-light].svg` | `src/main/rc/vexelray-maistro[-light].svg`, and `vexelray-maistro.ico` from the dark one |
+| vexelray-inspector | `apps/inspector/loupe-on-the-works[-light].svg` | `src/main/rc/vexelray-inspector[-light].svg`, and `vexelray-inspector.ico` from the dark one |
 | text-editor-vexel-demo | `apps/vex/terminal/prompt[-light].svg` | `src/main/rc/vex-terminal[-light].svg`, and `vex-terminal.ico` from the dark one: the Explorer icon of the scripts it registers (.sh, .bash, .psd1) |
 | text-editor-vexel-demo | `file-types/families/dark/{plain-text,data-and-config,source-code}.svg` | `src/main/rc/file-<family>.svg`, and `file-<family>.ico` from each: the Explorer icons of the file types it registers |
 | vexelray-gui (demo) | `marks/vexelray-marks-sheet.png`, `marks/svg/chem.svg` | `vexelray-gui-demo/src/main/resources/demo/marks-sheet.png`, `mark.svg` |

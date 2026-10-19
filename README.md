@@ -20,6 +20,7 @@ edited by hand, so the canvas is where a drawing changes and a run of the tool i
 | `apps/vex/terminal/` | Icons | Vex terminal window (`VexTerminal`): the candidates, each dark and light |
 | `apps/maistro/` | Icons | Maistro app icon (`Maistro`): its one candidate, dark and light |
 | `apps/inspector/` | Icons | VexelRay Inspector app icon (`Inspector`): the three candidates, each dark and light |
+| `apps/<app>/background*` | Icons | Background app icons (`Background`): every app's icon for a hidden window or a background run |
 | `utility/` | Utility icons | Utility icons, large and small; and large and small: chrome, edit, files, transport |
 | `file-types/families/` | File types | File type families (SDF); the sheets' names from How a family icon is built |
 | `file-types/{dark,light}/` | File types | File type icons, dark and light (the "Before" row: per-extension) |
@@ -33,6 +34,9 @@ apps/<app>/                      calculator, fluid-experiments, mainframe, new-a
     primary.svg                  the application's icon
     window.svg                   a window of it, where the taskbar shows windows apart from the app
     file.svg                     a file it owns, with the extension in its band
+    background.svg               the application while its window is hidden, or running as a background process or
+                                 service: the primary icon at 60 %, ringed by a dashed rim in its hue.
+                                 background-24.svg and -16.svg have eight heavier dashes instead of twelve
     *-light.svg                  each of those for light taskbars and desktops; the plain ones are for dark
 apps/vex/terminal/               Vex's terminal windows, one per candidate on the board: prompt (a live command line),
                                  output-log (output only, as a Run shows), vex-prompt; each with its -light
@@ -110,7 +114,7 @@ another monospace.
    project/FileFamilies.dc.html       project/FileAnatomy.dc.html
    project/JavaIcons.dc.html          project/JavaIconsLight.dc.html
    project/VexTerminal.dc.html        project/Maistro.dc.html
-   project/Inspector.dc.html
+   project/Inspector.dc.html          project/Background.dc.html
    ```
 
    (FileAnatomy only for the sheets' names.) The other boards (Anatomy, Library, InPlace, UtilityInPlace,

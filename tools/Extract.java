@@ -85,6 +85,7 @@ public class Extract {
         x.windowKinds(in.resolve("VexTerminal.dc.html"), "apps/vex/terminal");
         x.windowKinds(in.resolve("Maistro.dc.html"), "apps/maistro");
         x.windowKinds(in.resolve("Inspector.dc.html"), "apps/inspector");
+        x.backgrounds(in.resolve("Background.dc.html"), "apps");
         System.out.println(x.written.size() + " files");
     }
 
@@ -363,6 +364,31 @@ public class Extract {
             if (!t.isSvg() && t.text().matches("[A-Z]") && i + 1 < tokens.size() && !tokens.get(i + 1).isSvg()) {
                 windowKind(dir, name, row);
                 name = slug(tokens.get(i + 1).text());
+                row.clear();
+            } else if (!t.isSvg() && t.text().startsWith("taskbar")) {
+                windowKind(dir, name, row);
+                name = null;
+                row.clear();
+            } else if (t.isSvg() && name != null) {
+                row.add(t);
+            }
+        }
+        windowKind(dir, name, row);
+    }
+
+    /**
+     * Each application's icon for a hidden window or a background run: a card per application, its name, the file it
+     * becomes ({@code <app>/background}), then its row of sizes dark and light as a window kind's; then a taskbar,
+     * which is skipped.
+     */
+    void backgrounds(Path file, String dir) throws IOException {
+        List<Token> tokens = load(file);
+        String name = null;
+        List<Token> row = new ArrayList<>();
+        for (Token t : tokens) {
+            if (!t.isSvg() && t.text().matches("[a-z0-9-]+/background")) {
+                windowKind(dir, name, row);
+                name = t.text();
                 row.clear();
             } else if (!t.isSvg() && t.text().startsWith("taskbar")) {
                 windowKind(dir, name, row);

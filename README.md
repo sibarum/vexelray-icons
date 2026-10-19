@@ -175,10 +175,24 @@ another monospace.
 | vexelray-inspector | `apps/inspector/loupe-on-the-works[-light].svg` | `src/main/rc/vexelray-inspector[-light].svg`, and `vexelray-inspector.ico` from the dark one |
 | text-editor-vexel-demo | `apps/vex/terminal/prompt[-light].svg` | `src/main/rc/vex-terminal[-light].svg`, and `vex-terminal.ico` from the dark one: the Explorer icon of the scripts it registers (.sh, .bash, .psd1) |
 | text-editor-vexel-demo | `file-types/families/dark/{plain-text,data-and-config,source-code}.svg` | `src/main/rc/file-<family>.svg`, and `file-<family>.ico` from each: the Explorer icons of the file types it registers |
+| mainframe | `apps/mainframe/background*.svg` | `src/main/rc/mainframe-background[-light][-24\|-16].svg`, and `mainframe-background.ico` from the dark ones |
+| Pix | `apps/pix/background*.svg` | `src/main/rc/pix-background[-light][-24\|-16].svg`, `pix-background.ico` |
+| vexplore | `apps/vexplore/background*.svg` | `src/main/rc/vexplore-background[-light][-24\|-16].svg`, `vexplore-background.ico` |
+| calculator-vexel-demo | `apps/calculator/background*.svg` | `src/main/rc/calculator-background[-light][-24\|-16].svg`, `calculator-background.ico` |
+| text-editor-vexel-demo | `apps/vex/background*.svg` | `src/main/rc/vex-background[-light][-24\|-16].svg`, `editor-background.ico` |
+| vexelray-maistro | `apps/maistro/background*.svg` | `src/main/rc/vexelray-maistro-background[-light][-24\|-16].svg`, `vexelray-maistro-background.ico` |
+| vexelray-inspector | `apps/inspector/background*.svg` | `src/main/rc/vexelray-inspector-background[-light][-24\|-16].svg`, `vexelray-inspector-background.ico` |
+| vexelray-sim-rigid | `apps/rigid-experiments/background*.svg` | `vexelray-sim-rigid-demo/src/main/rc/rigid-sim-background[-light][-24\|-16].svg`, `rigid-sim-background.ico` |
+| vexelray-sim-fluid | `apps/fluid-experiments/background*.svg` | `vexelray-sim-fluid-demo/src/main/rc/fluid-sim-background[-light][-24\|-16].svg`, `fluid-sim-background.ico` |
+| vexelray-framework | `apps/new-app/background[-24\|-16].svg` | `vexelray-framework-shell/src/main/resources/dev/vexelray/framework/shell/new-app-background.ico`: what an application that names no icon wears while hidden |
 | vexelray-gui (demo) | `marks/vexelray-marks-sheet.png`, `marks/svg/chem.svg` | `vexelray-gui-demo/src/main/resources/demo/marks-sheet.png`, `mark.svg` |
 | vexelray-dist (landing page) | `marks/svg/vexelray.svg` | `site/vexelray.svg`, the `site.logo` of `installer-suite.json`: the header and tab icon of <https://sibarum.github.io>, copied there as `img/logo.svg` by the generator |
 
-An application's `.ico` is made from its SVG by `vex-suite-common/tools/Ico.java`; that README says how.
+An application's `.ico` is made from its SVG by `vex-suite-common/tools/Ico.java`; that README says how. A
+`-background.ico` is made from three, the -16 and -24 drawings for the small sizes
+(`Ico.java <app>-background.svg <app>-background.ico 16=<app>-background-16.svg 24=<app>-background-24.svg`), and is
+found by the framework beside the application's icon (`pix-background.ico` beside `pix.ico`): a hidden window wears
+it, and so does a background run's notification-area icon while every window is hidden.
 
 ## marks/: the first ten
 

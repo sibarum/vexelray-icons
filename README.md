@@ -66,9 +66,7 @@ java/{dark,light}/
     pom.svg, module-info.svg, package-info.svg
 marks/                           the first generation: ten marks on a 96 px grid (see below)
 sheets/                          contact sheets of each set, to find an icon by sight; made by tools/Sheet.java
-                                 atlas.png: every mask as the distance field Bake.java made of it
-                                 file-icons-atlas.png: the families' sheets and emblems, likewise
-tools/                           Extract.java, Sheet.java and Bake.java
+tools/                           Extract.java and Sheet.java (the atlases are baked by vexelray-gui's build)
 ```
 
 Every SVG stands alone: sized to its own `viewBox`, with any gradient, mask or clip it borrowed from elsewhere on the
@@ -141,30 +139,31 @@ another monospace.
    The other sheets are `apps 48`, `java/dark 48`, `java/light 48`, `file-types/dark 48`, `file-types/light 48`, and
    `file-types/families/dark`, `light`, `sheet` and `emblem`, each at 48,
    each written to `sheets/` under the folder's name with `/` as `-`.
-4. Rebake the atlases if any mask, sheet or emblem changed or was added (needs imagelib and vexelray-canvas in the
-   local Maven repository; the class path separator is `;` even from Git Bash, since `java` is a Windows program):
+4. If any mask, sheet or emblem changed or was added, copy it into `vexelray-gui`, where the build bakes it: the
+   distance fields, the atlas and the enums are made by `vexelray-gui-icons-maven-plugin` on every build whose art
+   changed, and none of them is committed. From Git Bash, here:
 
    ```
-   VC=~/.m2/repository/dev/vexelray/vexelray-canvas/0.1.0-SNAPSHOT/vexelray-canvas-0.1.0-SNAPSHOT.jar
-   java --enable-native-access=ALL-UNNAMED -cp "$(cygpath -w "$IL");$(cygpath -w "$VC")" tools/Bake.java . ../vexelray-gui
+   cp utility/small/*-mask.svg ../vexelray-gui/vexelray-gui-icons/src/main/icons/small/
+   cp utility/large/*-mask.svg ../vexelray-gui/vexelray-gui-icons/src/main/icons/large/
+   cp -r file-types/families/{families.tsv,sheet,emblem} ../vexelray-gui/vexelray-gui-file-icons/src/main/icons/
    ```
 
-   It bakes two atlases. The utility masks go into `vexelray-gui-icons`: the atlas, the generated `Icon` enum and
-   `AtlasLayout`, and `sheets/atlas.png` here. A new icon becomes a new `Icon` constant (`tb-exit` is
-   `Icon.TB_EXIT`); the ordinals of those after it shift, which is expected. The families' sheets and emblems go
-   into `vexelray-gui-file-icons`, an atlas of their own (only an application that shows files draws them): the atlas, the generated
-   `FileSheet` and `FileFamily` enums and `AtlasLayout`, and `sheets/file-icons-atlas.png` here. `FileFamily` carries
-   each family's row of `families.tsv` too, its colours and extensions, so a change to the table alone rewrites only
-   that enum. Each output is written only if its bytes changed. Check both still build
-   with `mvn -pl vexelray-gui-icons,vexelray-gui-file-icons install` in `vexelray-gui`, and commit there too.
+   A new mask becomes a new `Icon` constant (`tb-exit` is `Icon.TB_EXIT`). `FileFamily` carries each family's row of
+   `families.tsv` too, its colours and extensions. Build with
+   `mvn -pl vexelray-gui-icons-maven-plugin,vexelray-gui-icons,vexelray-gui-file-icons install` in `vexelray-gui`, look at
+   `target/vexelray-icons/*.png` in each module (the fields as grey), and commit there too. An icon only one
+   application draws does not go into the shared set: it goes into that application's `src/main/icons`, as a set that
+   extends `Icon` (`vexelray-gui/vexelray-gui-icons/README.md`, *An application's own icons*).
 5. Bring the copies up to date.
 
 ## Copies
 
 | Project | Holds | As |
 | --- | --- | --- |
-| vexelray-gui (icons) | every `utility/{small,large}/*-mask.svg`, baked | `vexelray-gui-icons/src/main/resources/dev/vexelray/gui/icons/icons.rgba` and the generated `Icon` enum: the set every widget and application draws from, as distance fields. Rebaked by `tools/Bake.java`, never copied by hand |
-| vexelray-gui (file icons) | `file-types/families/sheet/*.svg` and `emblem/*.svg`, baked, and `families.tsv` | `vexelray-gui-file-icons/src/main/resources/dev/vexelray/gui/fileicons/file-icons.rgba` and the generated `FileSheet` and `FileFamily` enums: the shapes as distance fields, and each family's palette row and extensions, which `FileIconView` draws with. Rebaked by `tools/Bake.java`, never copied by hand |
+| vexelray-gui (icons) | every `utility/{small,large}/*-mask.svg` | `vexelray-gui-icons/src/main/icons/{small,large}/`, as they are here; the build bakes them into the `Icon` enum and its atlas: the shared set every widget and application draws from, as distance fields |
+| vexelray-gui (file icons) | `file-types/families/sheet/*.svg`, `emblem/*.svg` and `families.tsv` | `vexelray-gui-file-icons/src/main/icons/`, as they are here; the build bakes them into the `FileSheet` and `FileFamily` enums and their atlas: the shapes as distance fields, and each family's palette row and extensions, which `FileIconView` draws with |
+| text-editor-vexel-demo (its own icons) | nothing from here: `make-root`, drawn by hand on the utility grid, not yet on the canvas | `src/main/icons/{small,large}/make-root.svg`, baked by its build into `TextEditorIcon`, a set that extends `Icon` |
 | mainframe | `apps/mainframe/*` | `src/main/rc/mainframe[-window\|-file][-light].svg`, and `mainframe.ico` from it |
 | Pix | `apps/pix/*` | `src/main/rc/pix*.svg`, `pix.ico` |
 | Pix | `file-types/families/dark/{images,vector-graphics,video}.svg` | `src/main/rc/file-<family>.svg`, and `file-<family>.ico` from each: the Explorer icons of the file types it registers |

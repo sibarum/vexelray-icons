@@ -167,7 +167,7 @@ another monospace.
 | vexelray-gui (file icons) | `file-types/families/sheet/*.svg` and `emblem/*.svg`, baked, and `families.tsv` | `vexelray-gui-file-icons/src/main/resources/dev/vexelray/gui/fileicons/file-icons.rgba` and the generated `FileSheet` and `FileFamily` enums: the shapes as distance fields, and each family's palette row and extensions, which `FileIconView` draws with. Rebaked by `tools/Bake.java`, never copied by hand |
 | mainframe | `apps/mainframe/*` | `src/main/rc/mainframe[-window\|-file][-light].svg`, and `mainframe.ico` from it |
 | Pix | `apps/pix/*` | `src/main/rc/pix*.svg`, `pix.ico` |
-| Pix | `file-types/families/dark/{images,vector-graphics}.svg` | `src/main/rc/file-<family>.svg`, and `file-<family>.ico` from each: the Explorer icons of the file types it registers |
+| Pix | `file-types/families/dark/{images,vector-graphics,video}.svg` | `src/main/rc/file-<family>.svg`, and `file-<family>.ico` from each: the Explorer icons of the file types it registers |
 | vexplore | `apps/vexplore/*` | `src/main/rc/vexplore*.svg`, `vexplore.ico`, `vexplore-window.ico` |
 | calculator-vexel-demo | `apps/calculator/*` | `src/main/rc/calculator*.svg`, `calculator.ico`, `calculator-window.ico` |
 | text-editor-vexel-demo | `apps/vex/*` | `src/main/rc/vex*.svg`, `editor.ico` |

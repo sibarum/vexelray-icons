@@ -147,6 +147,7 @@ another monospace.
    cp utility/small/*-mask.svg ../vexelray-gui/vexelray-gui-icons/src/main/icons/small/
    cp utility/large/*-mask.svg ../vexelray-gui/vexelray-gui-icons/src/main/icons/large/
    cp -r file-types/families/{families.tsv,sheet,emblem} ../vexelray-gui/vexelray-gui-file-icons/src/main/icons/
+   cp -r java/dark java/light ../text-editor-vexel-demo/src/main/icons/java/
    ```
 
    A new mask becomes a new `Icon` constant (`tb-exit` is `Icon.TB_EXIT`). `FileFamily` carries each family's row of
@@ -164,6 +165,7 @@ another monospace.
 | vexelray-gui (icons) | every `utility/{small,large}/*-mask.svg` | `vexelray-gui-icons/src/main/icons/{small,large}/`, as they are here; the build bakes them into the `Icon` enum and its atlas: the shared set every widget and application draws from, as distance fields |
 | vexelray-gui (file icons) | `file-types/families/sheet/*.svg`, `emblem/*.svg` and `families.tsv` | `vexelray-gui-file-icons/src/main/icons/`, as they are here; the build bakes them into the `FileSheet` and `FileFamily` enums and their atlas: the shapes as distance fields, and each family's palette row and extensions, which `FileIconView` draws with |
 | text-editor-vexel-demo (its own icons) | nothing from here: `make-root`, drawn by hand on the utility grid, not yet on the canvas | `src/main/icons/{small,large}/make-root.svg`, baked by its build into `TextEditorIcon`, a set that extends `Icon` |
+| text-editor-vexel-demo (Java icons) | `java/{dark,light}/*.svg` | `src/main/icons/java/{dark,light}/`, as they are here; baked by its build (the plugin's `layered` goal) into `JavaIcon`, one distance field per colour of each drawing, worn by the navigator's rows: `pom.xml`, `module-info.java`, `package-info.java`, and each `.java` file by the kind of type it declares |
 | mainframe | `apps/mainframe/*` | `src/main/rc/mainframe[-window\|-file][-light].svg`, and `mainframe.ico` from it |
 | Pix | `apps/pix/*` | `src/main/rc/pix*.svg`, `pix.ico` |
 | Pix | `file-types/families/dark/{images,vector-graphics,video}.svg` | `src/main/rc/file-<family>.svg`, and `file-<family>.ico` from each: the Explorer icons of the file types it registers |

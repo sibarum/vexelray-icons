@@ -41,8 +41,8 @@ apps/<app>/                      calculator, fluid-experiments, mainframe, new-a
 apps/vex/terminal/               Vex's terminal windows, one per candidate on the board: prompt (a live command line),
                                  output-log (output only, as a Run shows), vex-prompt; each with its -light
 apps/maistro/                    Maistro's candidates, named by the board: app-in-the-graph; with its -light
-apps/inspector/                  the Inspector's: loupe-on-the-works (the one in use), movement, pick-a-part; each with
-                                 its -light
+apps/inspector/                  the Inspector's: loupe-on-the-works, movement (the one in use), pick-a-part; each with
+                                 its -light. Its background icons are drawn round movement
 utility/
     large/<name>.svg             64-unit grid, colour: toolbars, 30 px art on a 52 px button
     large/<name>-mask.svg        the same as one solid shape, details knocked out, to be tinted
@@ -173,7 +173,7 @@ another monospace.
 | calculator-vexel-demo | `apps/calculator/*` | `src/main/rc/calculator*.svg`, `calculator.ico`, `calculator-window.ico` |
 | text-editor-vexel-demo | `apps/vex/*` | `src/main/rc/vex*.svg`, `editor.ico` |
 | vexelray-maistro | `apps/maistro/app-in-the-graph[-light].svg` | `src/main/rc/vexelray-maistro[-light].svg`, and `vexelray-maistro.ico` from the dark one |
-| vexelray-inspector | `apps/inspector/loupe-on-the-works[-light].svg` | `src/main/rc/vexelray-inspector[-light].svg`, and `vexelray-inspector.ico` from the dark one |
+| vexelray-inspector | `apps/inspector/movement[-light].svg` | `src/main/rc/vexelray-inspector[-light].svg`, and `vexelray-inspector.ico` from the dark one |
 | text-editor-vexel-demo | `apps/vex/terminal/prompt[-light].svg` | `src/main/rc/vex-terminal[-light].svg`, and `vex-terminal.ico` from the dark one: the Explorer icon of the scripts it registers (.sh, .bash, .psd1) |
 | text-editor-vexel-demo | `file-types/families/dark/{plain-text,data-and-config,source-code}.svg` | `src/main/rc/file-<family>.svg`, and `file-<family>.ico` from each: the Explorer icons of the file types it registers |
 | mainframe | `apps/mainframe/background*.svg` | `src/main/rc/mainframe-background[-light][-24\|-16].svg`, and `mainframe-background.ico` from the dark ones |

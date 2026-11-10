@@ -1,0 +1,17 @@
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<mask id="ws5" maskUnits="userSpaceOnUse" x="0" y="0" width="16" height="16">
+<rect width="16" height="16" fill="#000"/>
+<rect x="1" y="2" width="14" height="12" rx="1.25" fill="#fff"/>
+<rect x="2.5" y="5" width="11" height="7.5" rx="0.4" fill="#fff"/>
+<rect x="10.5" y="3" width="1.5" height="1" rx="0" fill="#fff"/>
+<rect x="12.5" y="3" width="1" height="1" rx="0" fill="#fff"/>
+</mask>
+</defs>
+<g mask="url(#ws5)">
+<rect x="1" y="2" width="14" height="12" rx="1.25" fill="#9abaff"/>
+<rect x="2.5" y="5" width="11" height="7.5" rx="0.4" fill="#e6f0ff"/>
+<rect x="10.5" y="3" width="1.5" height="1" rx="0" fill="#e6f0ff"/>
+<rect x="12.5" y="3" width="1" height="1" rx="0" fill="#e6f0ff"/>
+</g>
+</svg>

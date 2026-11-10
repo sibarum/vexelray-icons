@@ -7,6 +7,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -86,6 +87,7 @@ public class Extract {
         x.windowKinds(in.resolve("Maistro.dc.html"), "apps/maistro");
         x.windowKinds(in.resolve("Inspector.dc.html"), "apps/inspector");
         x.backgrounds(in.resolve("Background.dc.html"), "apps");
+        x.pairs(in.resolve("WindowShell.dc.html"), "utility", Set.of("window", "shell"));
         System.out.println(x.written.size() + " files");
     }
 
@@ -109,6 +111,29 @@ public class Extract {
             }
         }
         expectEmpty(card, file);
+    }
+
+    /**
+     * A card per icon, large art and small side by side: the large colour drawing and its mask, the small two shown at
+     * 64, the same two at true size, the small at 32, then the icon's name and its id. The board weighs candidates
+     * against each other (three shells), so only the ids in {@code chosen} are written; the rest stay on the board.
+     */
+    void pairs(Path file, String dir, Set<String> chosen) throws IOException {
+        List<Token> tokens = load(file);
+        List<String> card = new ArrayList<>();
+        for (Token t : tokens) {
+            if (t.isSvg()) {
+                card.add(t.svg());
+            } else if (t.text().matches("[a-z][a-z0-9]*(-[a-z0-9]+)*") && card.size() == 7) {
+                if (chosen.contains(t.text())) {
+                    write(dir + "/large/" + t.text() + ".svg", card.get(0));
+                    write(dir + "/large/" + t.text() + "-mask.svg", tintable(card.get(1)));
+                    write(dir + "/small/" + t.text() + ".svg", card.get(4));
+                    write(dir + "/small/" + t.text() + "-mask.svg", tintable(card.get(5)));
+                }
+                card.clear();
+            }
+        }
     }
 
     /**

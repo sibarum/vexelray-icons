@@ -21,7 +21,7 @@ edited by hand, so the canvas is where a drawing changes and a run of the tool i
 | `apps/maistro/` | Icons | Maistro app icon (`Maistro`): its one candidate, dark and light |
 | `apps/inspector/` | Icons | VexelRay Inspector app icon (`Inspector`): the three candidates, each dark and light |
 | `apps/<app>/background*` | Icons | Background app icons (`Background`): every app's icon for a hidden window or a background run |
-| `utility/` | Utility icons | Utility icons, large and small; and large and small: chrome, edit, files, transport |
+| `utility/` | Utility icons | Utility icons, large and small; and large and small: chrome, edit, files, transport; and Window and shell (`WindowShell`): window and the carapace shell only |
 | `file-types/families/` | File types | File type families (SDF); the sheets' names from How a family icon is built |
 | `file-types/{dark,light}/` | File types | File type icons, dark and light (the "Before" row: per-extension) |
 | `java/` | Java & Maven | Java and Maven icons, dark and light |
@@ -85,7 +85,7 @@ chevrons (chevron-up, -down, -left, -right), home and refresh, check, success, c
 set (cut, copy, paste, search, link, filter), trash, info and question, file, folder, folder-add, save-as and bookmark,
 eye and eye-off, and the transport (play, pause, stop, record, step, step-back, faster, slower, skip-next, reset),
 then the theme switches (day, night, theme-dark, theme-light) and the title-bar buttons (tb-minimize, tb-maximize,
-tb-windowed, tb-exit), and the transforms (rotate-cw, rotate-ccw, mirror-h, mirror-v, skew, orientation-reset). Each one's group hue is on the canvas: file actions, window and system, notification, capture and media, automation,
+tb-windowed, tb-exit), and the transforms (rotate-cw, rotate-ccw, mirror-h, mirror-v, skew, orientation-reset). A board of its own, Window and shell, adds window (a program's window) and shell (a tortoise's carapace, the terminal's program), a pair told apart at 16 px; its two other shells are candidates and are not taken off. Each one's group hue is on the canvas: file actions, window and system, notification, capture and media, automation,
 navigate and transform, input devices, layout, accept, decline, values, edit, transport.
 
 **A mask is tinted by its `color`.** Its one fill is `currentColor`, and the root carries `color="#e9ecf2"`, the
@@ -113,6 +113,7 @@ another monospace.
    project/JavaIcons.dc.html          project/JavaIconsLight.dc.html
    project/VexTerminal.dc.html        project/Maistro.dc.html
    project/Inspector.dc.html          project/Background.dc.html
+   project/WindowShell.dc.html
    ```
 
    (FileAnatomy only for the sheets' names.) The other boards (Anatomy, Library, InPlace, UtilityInPlace,

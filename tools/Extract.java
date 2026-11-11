@@ -88,6 +88,7 @@ public class Extract {
         x.windowKinds(in.resolve("Inspector.dc.html"), "apps/inspector");
         x.backgrounds(in.resolve("Background.dc.html"), "apps");
         x.pairs(in.resolve("WindowShell.dc.html"), "utility", Set.of("window", "shell"));
+        x.keys(in.resolve("KeyboardKeys.dc.html"), "utility/large");
         System.out.println(x.written.size() + " files");
     }
 
@@ -111,6 +112,34 @@ public class Extract {
             }
         }
         expectEmpty(card, file);
+    }
+
+    /**
+     * Keyboard keys: a card per key as {@link #utility} reads them (colour, mask, the key's name, its id), then the
+     * function keys and the caps shown in place, which are not cards. Large art only; it stands in at 16 px.
+     *
+     * <p>A cap that spells its key in words ({@code key-ctrl-win}, {@code key-alt-win}, F1 to F12) is not written:
+     * its letters would bake in whatever font the build machine has, and a square cap holds "Ctrl" a few pixels high
+     * in a menu. The GUI draws those caps itself (vexelray-gui's {@code ChordView}), in these caps' proportions but as
+     * wide as the word, so the board is their reference rather than their source.
+     */
+    void keys(Path file, String dir) throws IOException {
+        List<Token> tokens = load(file);
+        List<String> card = new ArrayList<>();
+        for (Token t : tokens) {
+            if (t.isSvg()) {
+                card.add(t.svg());
+            } else if (t.text().equals("Function keys")) {
+                break;
+            } else if (t.text().matches("key(-[a-z0-9]+)+") && card.size() >= 2) {
+                if (!card.get(1).contains("<text")) {
+                    write(dir + "/" + t.text() + ".svg", card.get(0));
+                    write(dir + "/" + t.text() + "-mask.svg", tintable(card.get(1)));
+                }
+                card.clear();
+            }
+        }
+        // What follows the cards (the function keys, the caps in place) is shown, not named, so nothing is left over.
     }
 
     /**
@@ -509,9 +538,21 @@ public class Extract {
     /** A mask drawing with its one colour made {@code currentColor}, so whoever draws it chooses the colour. */
     private static String tintable(String svg) {
         Matcher m = Pattern.compile("<g mask=\"[^\"]*\">\\s*<rect[^>]*fill=\"(#[0-9a-fA-F]{3,8})\"").matcher(svg);
-        if (!m.find()) return svg;
-        String ink = m.group(1);
-        return svg.replace("fill=\"" + ink + "\"", "fill=\"currentColor\"")
+        if (m.find()) {
+            String ink = m.group(1);
+            return svg.replace("fill=\"" + ink + "\"", "fill=\"currentColor\"")
+                      .replaceFirst("<svg\\b", "<svg color=\"" + ink + "\"");
+        }
+        // A mask drawn without an SVG mask (the keyboard caps: an outline and a symbol on open ground) is strokes and
+        // fills in one colour; made tintable only if it is one colour, since a second would be a detail lost.
+        Matcher paints = Pattern.compile("(?:fill|stroke)=\"(#[0-9a-fA-F]{3,8})\"").matcher(svg);
+        String ink = null;
+        while (paints.find()) {
+            if (ink == null) ink = paints.group(1);
+            else if (!ink.equalsIgnoreCase(paints.group(1))) return svg;
+        }
+        if (ink == null) return svg;
+        return svg.replace("=\"" + ink + "\"", "=\"currentColor\"")
                   .replaceFirst("<svg\\b", "<svg color=\"" + ink + "\"");
     }
 

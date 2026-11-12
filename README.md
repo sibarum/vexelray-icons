@@ -184,8 +184,8 @@ another monospace.
 | text-editor-vexel-demo | `apps/vex/background*.svg` | `src/main/rc/vex-background[-light][-24\|-16].svg`, `editor-background.ico` |
 | vexelray-maistro | `apps/maistro/background*.svg` | `src/main/rc/vexelray-maistro-background[-light][-24\|-16].svg`, `vexelray-maistro-background.ico` |
 | vexelray-inspector | `apps/inspector/background*.svg` | `src/main/rc/vexelray-inspector-background[-light][-24\|-16].svg`, `vexelray-inspector-background.ico` |
-| vexelray-sim-rigid | `apps/rigid-experiments/background*.svg` | `vexelray-sim-rigid-demo/src/main/rc/rigid-sim-background[-light][-24\|-16].svg`, `rigid-sim-background.ico` |
-| vexelray-sim-fluid | `apps/fluid-experiments/background*.svg` | `vexelray-sim-fluid-demo/src/main/rc/fluid-sim-background[-light][-24\|-16].svg`, `fluid-sim-background.ico` |
+| vexelray-sim-physics | `apps/rigid-experiments/background*.svg` | `vexelray-sim-rigid/vexelray-sim-rigid-demo/src/main/rc/rigid-sim-background[-light][-24\|-16].svg`, `rigid-sim-background.ico` |
+| vexelray-sim-physics | `apps/fluid-experiments/background*.svg` | `vexelray-sim-fluid/vexelray-sim-fluid-demo/src/main/rc/fluid-sim-background[-light][-24\|-16].svg`, `fluid-sim-background.ico` |
 | vexelray-framework | `apps/new-app/background[-24\|-16].svg` | `vexelray-framework-shell/src/main/resources/dev/vexelray/framework/shell/new-app-background.ico`: what an application that names no icon wears while hidden |
 | vexelray-gui (demo) | `marks/vexelray-marks-sheet.png`, `marks/svg/chem.svg` | `vexelray-gui-demo/src/main/resources/demo/marks-sheet.png`, `mark.svg` |
 | vexelray-dist (landing page) | `marks/svg/vexelray.svg` | `site/vexelray.svg`, the `site.logo` of `installer-suite.json`: the header and tab icon of <https://sibarum.github.io>, copied there as `img/logo.svg` by the generator |

@@ -3,7 +3,7 @@
 Every piece of custom art the VexelRay suite draws with, in one place: application icons, file-type icons, the
 Java and Maven icons, and the utility icons controls are made of.
 
-**This folder is the master copy, and it is not a repository.** Projects do not reference it. Each one copies what it
+**This repository is the master copy.** Projects do not reference it, as a dependency or by path. Each one copies what it
 uses into its own tree (`src/main/rc/` for an executable's icon, `src/main/resources/` for anything drawn at run
 time) and commits that copy. When art changes here, the copies are brought up to date by hand; [Copies](#copies) is the
 list of where they are.
@@ -55,7 +55,7 @@ file-types/families/             one icon per family of file, 24 of them, on a 1
     emblem/<family>.svg          each family's emblem alone, clipped to its sheet, as a mask (folders has none)
     families.tsv                 per family: its sheet, its dark and light hue and ink, the extensions it covers
 file-types/{dark,light}/         the per-extension set from before the families (the canvas's "Before")
-    <ext>.svg                    one per extension, 123 of them, plus folder.svg and file.svg (unknown)
+    <ext>.svg                    one per extension, and folder.svg and file.svg (unknown): 123 in all
     small/<kind>.svg             one per kind of file (documents, images, source-code, ...), for 24 px and under,
                                  where the band drops its text and the file name beside it says the type
 java/{dark,light}/
@@ -132,7 +132,7 @@ another monospace.
 3. Remake the sheets that changed (needs imagelib in the local Maven repository). From Git Bash:
 
    ```
-   IL=~/.m2/repository/sibarum/imagelib/imagelib-wrapper/0.1.0-SNAPSHOT/imagelib-wrapper-0.1.0-SNAPSHOT.jar
+   IL=~/.m2/repository/sibarum/imagelib/imagelib-wrapper/0.1.4-SNAPSHOT/imagelib-wrapper-0.1.4-SNAPSHOT.jar
    java --enable-native-access=ALL-UNNAMED -cp "$IL" tools/Sheet.java utility/small 32 sheets/utility-small.png
    java --enable-native-access=ALL-UNNAMED -cp "$IL" tools/Sheet.java utility/large 48 sheets/utility-large.png
    ```
@@ -148,8 +148,9 @@ another monospace.
    cp utility/small/*-mask.svg ../vexelray-gui/vexelray-gui-icons/src/main/icons/small/
    cp utility/large/*-mask.svg ../vexelray-gui/vexelray-gui-icons/src/main/icons/large/
    cp -r file-types/families/{families.tsv,sheet,emblem} ../vexelray-gui/vexelray-gui-file-icons/src/main/icons/
-   cp -r java/dark java/light ../text-editor-vexel-demo/src/main/icons/java/
    ```
+
+   Nothing takes the Java and Maven icons (`java/`) at present, so they are not copied anywhere.
 
    A new mask becomes a new `Icon` constant (`tb-exit` is `Icon.TB_EXIT`). `FileFamily` carries each family's row of
    `families.tsv` too, its colours and extensions. Build with
@@ -165,8 +166,6 @@ another monospace.
 | --- | --- | --- |
 | vexelray-gui (icons) | every `utility/{small,large}/*-mask.svg` | `vexelray-gui-icons/src/main/icons/{small,large}/`, as they are here; the build bakes them into the `Icon` enum and its atlas: the shared set every widget and application draws from, as distance fields |
 | vexelray-gui (file icons) | `file-types/families/sheet/*.svg`, `emblem/*.svg` and `families.tsv` | `vexelray-gui-file-icons/src/main/icons/`, as they are here; the build bakes them into the `FileSheet` and `FileFamily` enums and their atlas: the shapes as distance fields, and each family's palette row and extensions, which `FileIconView` draws with |
-| text-editor-vexel-demo (its own icons) | nothing from here: `make-root`, drawn by hand on the utility grid, not yet on the canvas | `src/main/icons/{small,large}/make-root.svg`, baked by its build into `TextEditorIcon`, a set that extends `Icon` |
-| text-editor-vexel-demo (Java icons) | `java/{dark,light}/*.svg` | `src/main/icons/java/{dark,light}/`, as they are here; baked by its build (the plugin's `layered` goal) into `JavaIcon`, one distance field per colour of each drawing, worn by the navigator's rows: `pom.xml`, `module-info.java`, `package-info.java`, and each `.java` file by the kind of type it declares |
 | mainframe | `apps/mainframe/*` | `src/main/rc/mainframe[-window\|-file][-light].svg`, and `mainframe.ico` from it |
 | Pix | `apps/pix/*` | `src/main/rc/pix*.svg`, `pix.ico` |
 | Pix | `file-types/families/dark/{images,vector-graphics,video}.svg` | `src/main/rc/file-<family>.svg`, and `file-<family>.ico` from each: the Explorer icons of the file types it registers |

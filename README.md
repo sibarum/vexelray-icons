@@ -180,7 +180,7 @@ another monospace.
 | Pix | `apps/pix/background*.svg` | `src/main/rc/pix-background[-light][-24\|-16].svg`, `pix-background.ico` |
 | vexplore | `apps/vexplore/background*.svg` | `src/main/rc/vexplore-background[-light][-24\|-16].svg`, `vexplore-background.ico` |
 | calculator-vexel-demo | `apps/calculator/background*.svg` | `src/main/rc/calculator-background[-light][-24\|-16].svg`, `calculator-background.ico` |
-| text-editor-vexel-demo | `apps/vex/background*.svg` | `src/main/rc/vex-background[-light][-24\|-16].svg`, `editor-background.ico` |
+| text-editor-vexel-demo | `apps/vex/background*.svg` | `src/main/rc/editor-background[-light][-24\|-16].svg`, `editor-background.ico` |
 | vexelray-maistro | `apps/maistro/background*.svg` | `src/main/rc/vexelray-maistro-background[-light][-24\|-16].svg`, `vexelray-maistro-background.ico` |
 | vexelray-inspector | `apps/inspector/background*.svg` | `src/main/rc/vexelray-inspector-background[-light][-24\|-16].svg`, `vexelray-inspector-background.ico` |
 | vexelray-sim-physics | `apps/rigid-experiments/background*.svg` | `vexelray-sim-rigid/vexelray-sim-rigid-demo/src/main/rc/rigid-sim-background[-light][-24\|-16].svg`, `rigid-sim-background.ico` |
@@ -189,9 +189,10 @@ another monospace.
 | vexelray-gui (demo) | `marks/vexelray-marks-sheet.png`, `marks/svg/chem.svg` | `vexelray-gui-demo/src/main/resources/demo/marks-sheet.png`, `mark.svg` |
 | vexelray-dist (landing page) | `marks/svg/vexelray.svg` | `site/vexelray.svg`, the `site.logo` of `installer-suite.json`: the header and tab icon of <https://sibarum.github.io>, copied there as `img/logo.svg` by the generator |
 
-An application's `.ico` is made from its SVG by `vex-suite-common/tools/Ico.java`; that README says how. A
-`-background.ico` is made from three, the -16 and -24 drawings for the small sizes
-(`Ico.java <app>-background.svg <app>-background.ico 16=<app>-background-16.svg 24=<app>-background-24.svg`), and is
+An application's `.ico` files are made from these copies by its own build and are not committed: copy the SVGs and build
+(the icon plugin's `marks` goal, `vexelray-gui/vexelray-gui-icons/README.md`). A few projects still commit theirs, made
+with `vex-suite-common/tools/Ico.java`: the fluid and rigid demos, and the framework's `new-app`. A
+`-background.ico` is made from three, the -16 and -24 drawings for the small sizes, and is
 found by the framework beside the application's icon (`pix-background.ico` beside `pix.ico`): a hidden window wears
 it, and so does a background run's notification-area icon while every window is hidden.
 
